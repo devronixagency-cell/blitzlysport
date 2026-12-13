@@ -6,6 +6,7 @@ dist-ssr/
 # Environment files and local configuration
 .env
 .env.*
+!.env.production
 *.local
 
 # Deployment archives
