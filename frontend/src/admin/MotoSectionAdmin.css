@@ -1,0 +1,748 @@
+.moto-section-admin {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.moto-admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+.moto-admin-header h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #fff;
+  margin: 0 0 6px;
+  letter-spacing: -0.5px;
+}
+
+.moto-admin-header p {
+  color: #666;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.moto-admin-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #888;
+  background: #0e0e0e;
+  border: 1px solid #222;
+  padding: 8px 14px;
+  border-radius: 6px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.moto-admin-message {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.moto-admin-message.success {
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.moto-admin-message.error {
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.moto-admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.moto-tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid #222;
+  background: #0a0a0a;
+  color: #888;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.moto-tab-btn:hover {
+  border-color: #444;
+  color: #fff;
+}
+
+.moto-tab-btn.active {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.moto-admin-form {
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+  padding: 28px;
+}
+
+.moto-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.moto-form-col h3 {
+  color: #fff;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #222;
+}
+
+.moto-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.moto-field label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.moto-field input,
+.moto-field textarea,
+.moto-field select {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #fff;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+.moto-field input:focus,
+.moto-field textarea:focus,
+.moto-field select:focus {
+  outline: none;
+  border-color: #555;
+}
+
+.moto-field small {
+  color: #555;
+  font-size: 0.75rem;
+}
+
+.moto-items-list {
+  margin-top: 24px;
+}
+
+.moto-items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.moto-items-header h3 {
+  color: #fff;
+  font-size: 0.9rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.moto-add-btn {
+  background: transparent;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.moto-add-btn:hover {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+}
+
+.moto-item-card {
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.moto-item-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #1e1e1e;
+}
+
+.moto-item-card-head strong {
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.moto-remove-btn {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  color: #ef4444;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.moto-remove-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.moto-thumb {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-top: 10px;
+  border: 1px solid #333;
+}
+
+.moto-preview-img {
+  max-width: 300px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+}
+
+.moto-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid #1a1a1a;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.moto-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #888;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.moto-toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: #fff;
+}
+
+.moto-save-btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.moto-save-btn:hover:not(:disabled) {
+  background: #e5e5e5;
+  transform: translateY(-1px);
+}
+
+.moto-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.moto-admin-loader {
+  text-align: center;
+  padding: 60px;
+  color: #666;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.moto-admin-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #222;
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.moto-admin-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: #0a0a0a;
+  border: 1px solid #1a1a1a;
+  border-radius: 12px;
+}
+
+.moto-admin-empty h2 {
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.moto-admin-empty p {
+  color: #666;
+  margin: 0 0 20px;
+}
+
+@media (max-width: 768px) {
+  .moto-admin-form {
+    padding: 16px;
+  }
+  .moto-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   PROFESSIONAL LIGHT CMS THEME
+   ============================================================ */
+
+.moto-section-admin {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 68px);
+  margin: 0;
+  padding: 20px 26px 34px;
+  background: #f4f6f9;
+  color: #202a35;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.moto-section-admin *,
+.moto-section-admin *::before,
+.moto-section-admin *::after,
+.moto-admin-loader * {
+  box-sizing: border-box;
+}
+
+.moto-admin-header {
+  min-height: 78px;
+  align-items: center;
+  margin-bottom: 12px;
+  padding: 15px 18px;
+  border: 1px solid #e5e9ee;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(24, 33, 43, .035);
+}
+
+.moto-admin-header h1 {
+  color: #202a35;
+  font-size: 20px;
+  letter-spacing: -.45px;
+  margin: 0 0 5px;
+}
+
+.moto-admin-header p {
+  color: #7d8995;
+  font-size: 10px;
+  margin: 0;
+}
+
+.moto-admin-status {
+  border: 1px solid #e9edf1;
+  background: #fbfcfd;
+  color: #687581;
+  border-radius: 8px;
+  font-size: 8px;
+  letter-spacing: .65px;
+  padding: 7px 9px;
+}
+
+.status-dot {
+  background: #198754;
+  box-shadow: 0 0 0 3px #eaf6ef;
+}
+
+.moto-admin-tabs {
+  gap: 7px;
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.moto-tab-btn {
+  min-height: 38px;
+  gap: 7px;
+  border: 1px solid #e3e8ed;
+  background: #fff;
+  color: #66737f;
+  border-radius: 8px;
+  font-size: 10px;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+
+.moto-tab-btn span {
+  filter: grayscale(.25);
+}
+
+.moto-tab-btn:hover {
+  border-color: #efadb2;
+  background: #fff5f5;
+  color: #d20d18;
+  transform: translateY(-1px);
+}
+
+.moto-tab-btn.active {
+  border-color: #e50d18;
+  background: #e50d18;
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(229, 13, 24, .16);
+}
+
+.moto-admin-form {
+  border: 1px solid #e5e9ee;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(24, 33, 43, .035);
+  padding: 16px;
+}
+
+.moto-form-grid {
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.moto-form-col {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #edf0f3;
+  border-radius: 9px;
+  background: #fbfcfd;
+}
+
+.moto-form-col h3,
+.moto-items-header h3 {
+  color: #34414d;
+  font-size: 9px;
+  letter-spacing: .7px;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.moto-field {
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.moto-field label {
+  color: #88949f;
+  font-size: 8px;
+  letter-spacing: .45px;
+}
+
+.moto-field input,
+.moto-field textarea,
+.moto-field select {
+  min-height: 38px;
+  border: 1px solid #dde4ea;
+  border-radius: 7px;
+  background: #fff;
+  color: #34414d;
+  font-size: 10px;
+  padding: 8px 10px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.moto-field textarea {
+  min-height: 82px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.moto-field input:focus,
+.moto-field textarea:focus,
+.moto-field select:focus {
+  border-color: #e50d18;
+  box-shadow: 0 0 0 3px rgba(229, 13, 24, .08);
+  outline: none;
+}
+
+.moto-field small {
+  color: #9aa4ae;
+  font-size: 8px;
+}
+
+.moto-items-list {
+  margin-top: 12px;
+}
+
+.moto-items-header {
+  margin-bottom: 8px;
+}
+
+.moto-items-header h3 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.moto-add-btn {
+  min-height: 30px;
+  border: 1px solid #e50d18;
+  background: #fff5f5;
+  color: #d20d18;
+  border-radius: 7px;
+  font-size: 9px;
+  padding: 6px 9px;
+}
+
+.moto-add-btn:hover {
+  border-color: #e50d18;
+  background: #e50d18;
+  color: #fff;
+}
+
+.moto-item-card {
+  margin-bottom: 8px;
+  padding: 11px;
+  border: 1px solid #e7ebef;
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.moto-item-card:hover {
+  border-color: #efb3b7;
+  box-shadow: 0 6px 14px rgba(24, 33, 43, .055);
+}
+
+.moto-item-card-head {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f0f2f4;
+}
+
+.moto-item-card-head strong {
+  color: #667480;
+  font-size: 9px;
+}
+
+.moto-remove-btn {
+  min-height: 27px;
+  border: 1px solid #e4e8ec;
+  background: #fff;
+  color: #8a96a1;
+  border-radius: 6px;
+  font-size: 8px;
+  padding: 5px 8px;
+}
+
+.moto-remove-btn:hover {
+  border-color: #efadb2;
+  background: #fff5f5;
+  color: #d20d18;
+}
+
+.moto-preview,
+.moto-thumb {
+  border: 1px solid #e5e9ed;
+  border-radius: 8px;
+  background: #f7f8fa;
+}
+
+.moto-preview {
+  height: 160px;
+}
+
+.moto-preview img,
+.moto-preview video {
+  object-fit: contain;
+}
+
+.moto-thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+}
+
+.moto-form-footer {
+  margin-top: 12px;
+  padding: 12px 0 0;
+  border-top: 1px solid #edf0f3;
+  background: transparent;
+}
+
+.moto-toggle {
+  color: #65727e;
+  font-size: 10px;
+}
+
+.moto-toggle input {
+  accent-color: #e50d18;
+}
+
+.moto-save-btn {
+  min-height: 38px;
+  border: 1px solid #e50d18;
+  background: #e50d18;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(229, 13, 24, .16);
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.moto-save-btn:hover:not(:disabled) {
+  border-color: #c90d18;
+  background: #c90d18;
+  color: #fff;
+  box-shadow: 0 7px 14px rgba(229, 13, 24, .22);
+  transform: translateY(-1px);
+}
+
+.moto-save-btn:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.moto-admin-loader,
+.moto-admin-empty {
+  background: #fff;
+  color: #74818d;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.moto-admin-loader {
+  min-height: calc(100vh - 68px);
+}
+
+.moto-admin-spinner {
+  border: 2px solid #f1dfe1;
+  border-top-color: #e50d18;
+  width: 30px;
+  height: 30px;
+}
+
+.moto-admin-empty {
+  border: 1px solid #e5e9ed;
+  border-radius: 11px;
+  box-shadow: 0 2px 7px rgba(24, 33, 43, .035);
+}
+
+.moto-admin-empty h2 {
+  color: #34414d;
+}
+
+.moto-admin-empty p {
+  color: #89949f;
+}
+
+.moto-section-admin button:focus-visible,
+.moto-section-admin input:focus-visible,
+.moto-section-admin textarea:focus-visible,
+.moto-section-admin select:focus-visible {
+  outline: 2px solid #e50d18;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  .moto-section-admin {
+    padding: 14px;
+  }
+
+  .moto-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .moto-admin-header {
+    align-items: flex-start;
+  }
+
+  .moto-admin-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .moto-tab-btn {
+    justify-content: center;
+  }
+
+  .moto-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .moto-admin-form {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moto-section-admin *,
+  .moto-section-admin *::before,
+  .moto-section-admin *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

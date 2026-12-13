@@ -1,0 +1,405 @@
+.clothing-admin-login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  background: #f3f3f3;
+  color: #111;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.clothing-admin-login-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  width: min(100%, 1120px);
+  min-height: 640px;
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.12);
+}
+
+.clothing-admin-login-brand {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 48px;
+  background: #090909;
+  color: #fff;
+}
+
+.clothing-admin-login-brand::before,
+.clothing-admin-login-brand::after {
+  position: absolute;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+}
+
+.clothing-admin-login-brand::before {
+  top: 16%;
+  right: -210px;
+  width: 460px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 42px rgba(255, 255, 255, 0.025),
+    0 0 0 84px rgba(255, 255, 255, 0.02);
+}
+
+.clothing-admin-login-brand::after {
+  inset: 0;
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.04), transparent 46%);
+}
+
+.clothing-admin-login-brand-top,
+.clothing-admin-login-brand-content,
+.clothing-admin-login-brand-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.clothing-admin-login-brand-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.clothing-admin-login-wordmark {
+  margin: 0;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+}
+
+.clothing-admin-login-portal-tag {
+  padding: 8px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: #d3d3d3;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.clothing-admin-login-brand-content {
+  max-width: 440px;
+  margin: auto 0;
+  padding: 56px 0;
+}
+
+.clothing-admin-login-brand-kicker,
+.clothing-admin-login-eyebrow {
+  margin: 0 0 18px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.clothing-admin-login-brand-kicker {
+  color: #aaa;
+}
+
+.clothing-admin-login-brand-title {
+  max-width: 390px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.04;
+}
+
+.clothing-admin-login-brand-description {
+  max-width: 360px;
+  margin: 22px 0 0;
+  color: #aaa;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.clothing-admin-login-features {
+  display: grid;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.clothing-admin-login-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e5e5e5;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.clothing-admin-login-feature-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  color: #fff;
+}
+
+.clothing-admin-login-brand-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #888;
+  font-size: 0.75rem;
+}
+
+.clothing-admin-login-form-section {
+  display: grid;
+  place-items: center;
+  padding: 56px;
+}
+
+.clothing-admin-login-form-container {
+  width: 100%;
+  max-width: 390px;
+}
+
+.clothing-admin-login-header {
+  margin-bottom: 36px;
+}
+
+.clothing-admin-login-eyebrow {
+  margin-bottom: 12px;
+  color: #777;
+}
+
+.clothing-admin-login-title {
+  margin: 0;
+  color: #111;
+  font-size: clamp(2rem, 3vw, 2.45rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.15;
+}
+
+.clothing-admin-login-subtitle {
+  margin: 12px 0 0;
+  color: #707070;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.clothing-admin-login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding: 13px 15px;
+  border: 1px solid #e4e4e4;
+  border-radius: 10px;
+  background: #f7f7f7;
+  color: #222;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.clothing-admin-login-error-icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
+
+.clothing-admin-login-form {
+  display: grid;
+  gap: 22px;
+}
+
+.clothing-admin-login-field {
+  display: grid;
+  gap: 9px;
+}
+
+.clothing-admin-login-label {
+  color: #222;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.clothing-admin-login-input {
+  width: 100%;
+  min-height: 50px;
+  box-sizing: border-box;
+  padding: 0 15px;
+  border: 1px solid #d9d9d9;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 0.92rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.clothing-admin-login-input::placeholder {
+  color: #a0a0a0;
+}
+
+.clothing-admin-login-input:hover {
+  border-color: #aaa;
+}
+
+.clothing-admin-login-input:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
+}
+
+.clothing-admin-login-submit {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 7px;
+  padding: 0 18px;
+  border: 1px solid #111;
+  border-radius: 9px;
+  background: #d74347;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.clothing-admin-login-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #b93438;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+}
+
+.clothing-admin-login-submit:focus-visible {
+  outline: 3px solid #777;
+  outline-offset: 3px;
+}
+
+.clothing-admin-login-submit:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.clothing-admin-login-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: clothing-admin-login-spin 700ms linear infinite;
+}
+
+.clothing-admin-login-access-note {
+  margin: 28px 0 0;
+  color: #858585;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+@keyframes clothing-admin-login-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .clothing-admin-login-page {
+    padding: 18px;
+  }
+
+  .clothing-admin-login-card {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    max-width: 520px;
+  }
+
+  .clothing-admin-login-brand {
+    min-height: 250px;
+    padding: 28px;
+  }
+
+  .clothing-admin-login-brand-content {
+    padding: 38px 0 25px;
+  }
+
+  .clothing-admin-login-brand-title {
+    font-size: 2.45rem;
+  }
+
+  .clothing-admin-login-brand-description {
+    margin-top: 13px;
+    font-size: 0.9rem;
+  }
+
+  .clothing-admin-login-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .clothing-admin-login-feature {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.72rem;
+  }
+
+  .clothing-admin-login-brand-footer {
+    display: none;
+  }
+
+  .clothing-admin-login-form-section {
+    padding: 38px 28px;
+  }
+
+  .clothing-admin-login-header {
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .clothing-admin-login-page {
+    padding: 10px;
+  }
+
+  .clothing-admin-login-card {
+    border-radius: 14px;
+  }
+
+  .clothing-admin-login-brand {
+    min-height: 230px;
+    padding: 23px;
+  }
+
+  .clothing-admin-login-portal-tag {
+    padding: 7px 9px;
+    font-size: 0.61rem;
+  }
+
+  .clothing-admin-login-form-section {
+    padding: 32px 23px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clothing-admin-login-spinner {
+    animation-duration: 1.6s;
+  }
+}

@@ -1,0 +1,163 @@
+:root {
+  --primary-black: #111111;
+  --soft-gray: #757575;
+  /* Smooth 0.8s timing with a professional "flow" */
+  --ag-transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ag-section {
+  background-color: #ffffff;
+  padding: 100px 40px;
+  min-height: 800px;
+}
+
+.ag-header {
+  margin-bottom: 60px;
+  border-left: 4px solid var(--primary-black);
+  padding-left: 20px;
+}
+
+.ag-subtitle {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--soft-gray);
+  font-weight: 600;
+  display: block;
+}
+
+.ag-main-title {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--primary-black);
+  margin: 5px 0 0 0;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.ag-container {
+  display: flex;
+  max-width: 1400px;
+  height: 550px;
+  margin: auto;
+  gap: 12px;
+}
+
+/* CARD LOGIC */
+.ag-card {
+  position: relative;
+  flex: 0.6; /* Narrow state */
+  border-radius: 4px; /* Minimalist sharp/soft edge */
+  overflow: hidden;
+  transition: var(--ag-transition);
+  cursor: pointer;
+}
+
+.ag-card.ag-active {
+  flex: 3.5; /* Large expanded state */
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.15);
+}
+
+.ag-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.ag-card-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Sync image zoom with card expansion */
+  transition:
+    transform 0.8s ease-in-out,
+    filter 0.8s ease;
+  filter: brightness(0.9) grayscale(0.2);
+}
+
+.ag-card.ag-active img {
+  transform: scale(1.05);
+  filter: brightness(1) grayscale(0);
+}
+
+/* OVERLAY CONTENT */
+.ag-content-wrapper {
+  position: absolute;
+  inset: 0;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s ease 0.3s; /* Delay text until card expands a bit */
+}
+
+.ag-active .ag-content-wrapper {
+  opacity: 1;
+}
+
+.ag-info-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+}
+
+.ag-number {
+  font-family: serif;
+  font-style: italic;
+  font-size: 20px;
+}
+
+.ag-category {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.ag-title {
+  font-size: 32px;
+  color: #fff;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+}
+
+.ag-line {
+  width: 40px;
+  height: 2px;
+  background: #fff;
+  margin-bottom: 20px;
+  transition: width 0.6s ease 0.5s;
+}
+
+.ag-active .ag-line {
+  width: 100px;
+}
+
+.ag-explore-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 10px 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ag-explore-btn:hover {
+  background: white;
+  color: black;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+  .ag-container {
+    flex-direction: column;
+    height: 800px;
+  }
+  .ag-card.ag-active {
+    flex: 5;
+  }
+}

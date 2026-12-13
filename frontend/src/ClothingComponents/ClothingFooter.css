@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap");
+
+.footer {
+  background-color: #000000;
+  color: #ffffff;
+  font-family: "Syne", sans-serif;
+  padding: clamp(30px, 4vw, 50px) 0 clamp(16px, 3vw, 24px);
+  margin-top: auto;
+  border-top: 1px solid #1a1a1a;
+}
+
+.footer-container {
+  max-width: 1800px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 60px);
+}
+
+/* Top Brand Section */
+.footer-top {
+  margin-bottom: clamp(20px, 3vw, 32px);
+  border-bottom: 1px solid #1a1a1a;
+  padding-bottom: clamp(20px, 3vw, 32px);
+}
+
+.footer-brand {
+  max-width: 600px;
+}
+
+.footer-logo {
+  width: clamp(120px, 20vw, 200px); /* Better dynamic sizing than 50% */
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  margin-bottom: 12px;
+  display: block; /* Helps with alignment */
+}
+
+.footer-tagline {
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.5;
+  color: #9ca3af;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Fluid Auto-Grid Layout */
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: clamp(24px, 4vw, 50px);
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+
+/* Grid Sections */
+.footer-section h4 {
+  font-size: clamp(15px, 1.3vw, 18px);
+  margin-bottom: clamp(12px, 2vw, 20px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Premium Link Hover Effects */
+.footer-section a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: clamp(13px, 1.1vw, 15px);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.footer-section a::before {
+  content: "→";
+  margin-right: 6px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s ease;
+  font-size: 1.1em;
+}
+
+.footer-section a:hover {
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+.footer-section a:hover::before {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Contact Info Display */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-info p {
+  color: #9ca3af;
+  font-size: clamp(13px, 1.1vw, 15px);
+  margin: 0;
+  line-height: 1.4;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-info span {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+
+/* Bottom Copyright Bar */
+.footer-bottom {
+  border-top: 1px solid #1a1a1a;
+  padding-top: clamp(16px, 3vw, 24px);
+}
+
+.footer-bottom-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #6b7280;
+  font-size: clamp(11px, 1vw, 13px);
+  font-weight: 500;
+}
+
+.developer-credit a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 4px;
+  position: relative;
+  transition: color 0.3s ease;
+  padding-bottom: 2px;
+}
+
+.developer-credit a::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: bottom right;
+  transition: transform 0.4s ease;
+}
+
+.developer-credit a:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* =========================================
+   MOBILE CENTERING FALLBACKS (Below 768px)
+========================================= */
+@media (max-width: 768px) {
+  .footer-top {
+    text-align: center; /* Center Tagline */
+  }
+
+  .footer-brand {
+    margin: 0 auto; /* Center Brand Box */
+  }
+
+  .footer-logo {
+    margin: 0 auto 12px auto; /* Center Image Perfectly */
+  }
+
+  .footer-content {
+    text-align: center;
+  }
+
+  .footer-section {
+    padding-bottom: 24px;
+    border-bottom: 1px solid #111111;
+  }
+
+  .footer-section:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .footer-section ul {
+    align-items: center; /* Center List Items */
+  }
+
+  .contact-info {
+    align-items: center; /* Center Contact Text */
+    text-align: center;
+  }
+
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+    justify-content: center;
+  }
+}

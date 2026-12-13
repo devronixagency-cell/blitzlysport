@@ -1,0 +1,250 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+.moto-feature-section-light {
+  position: relative;
+  background-color: #fafafa;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.1) 0,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.1) 0,
+      rgba(0, 0, 0, 0.09) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+  padding: 120px 24px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+  color: #111827;
+  overflow: hidden; /* Keeps geometric background shapes contained */
+}
+
+/* PREMIUM BACKGROUND BACKGROUND SHAPES */
+.moto-bg-shape {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(80px); /* Soft organic blur effect */
+  opacity: 0.4;
+  z-index: 1;
+}
+
+.shape-one {
+  top: -10%;
+  left: -5%;
+  width: 450px;
+  height: 450px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 69, 0, 0.15) 0%,
+    rgba(255, 165, 0, 0.05) 100%
+  );
+}
+
+.shape-two {
+  bottom: -15%;
+  right: 5%;
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(
+    135deg,
+    rgba(17, 24, 39, 0.06) 0%,
+    rgba(107, 114, 128, 0.03) 100%
+  );
+}
+
+.moto-feature-container-light {
+  position: relative;
+  z-index: 2; /* Sits securely above background shapes */
+  max-width: 1240px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 4.5fr 7.5fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* LEFT SIDE: Typography Controllers */
+.moto-text-column-light {
+  display: flex;
+  flex-direction: column;
+}
+
+.moto-brand-tag-light {
+  color: #6b7280;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.moto-main-heading-light {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: #111827;
+  margin: 0 0 24px 0;
+}
+
+.moto-highlight-text-light {
+  color: #ff4500;
+}
+
+.moto-description-para-light {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4b5563;
+  margin: 0 0 20px 0;
+  font-weight: 400;
+}
+
+.moto-description-para-light.sub-para-light {
+  color: #6b7280;
+  margin-bottom: 36px;
+}
+
+/* Clean Black Action Button */
+.moto-primary-cta-light {
+  align-self: flex-start;
+  background-color: #111827;
+  color: #ffffff;
+  border: none;
+  padding: 14px 36px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(17, 24, 39, 0.1);
+  transition:
+    background-color 0.2s,
+    transform 0.1s;
+}
+
+.moto-primary-cta-light:hover {
+  background-color: #ff4500;
+}
+
+.moto-primary-cta-light:active {
+  transform: scale(0.98);
+}
+
+/* RIGHT SIDE: Interactive Matrix Grid Container */
+.moto-grid-column-light {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px; /* Cards have independent spacing now to allow clean lifting shadows */
+}
+
+/* BASE WHITE STATE CARD CONFIGURATIONS */
+.moto-feature-card-light {
+  background-color: #ffffff;
+  padding: 44px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  /* Super smooth transition properties for background color and font colors */
+  transition:
+    background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* DYNAMIC HOVER INVERSION EFFECT (Turns Black Background, White Fonts) */
+.moto-feature-card-light:hover {
+  background-color: #111827; /* Complete background swap to black */
+  border-color: #111827;
+  transform: translateY(-6px); /* Clean upward card movement */
+  box-shadow: 0 20px 40px rgba(17, 24, 39, 0.15);
+}
+
+/* Icon Colors Controller */
+.moto-icon-wrapper-light {
+  color: #111827; /* Default Black Icon state */
+  margin-bottom: 20px;
+  display: inline-flex;
+  transition: color 0.4s ease;
+}
+
+.moto-feature-card-light:hover .moto-icon-wrapper-light {
+  color: #ff4500; /* Turns high-vis orange on hover inside the black card */
+}
+
+.moto-vector-icon-light {
+  stroke-width: 1.75px;
+}
+
+/* Card Heading Title Controllers */
+.moto-card-title-light {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #111827; /* Default text color */
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+.moto-feature-card-light:hover .moto-card-title-light {
+  color: #ffffff; /* Becomes stark white on hover */
+}
+
+/* Card Body Text Controllers */
+.moto-card-text-light {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4b5563; /* Default clean descriptive grey text */
+  margin: 0;
+  transition: color 0.4s ease;
+}
+
+.moto-feature-card-light:hover .moto-card-text-light {
+  color: #d1d5db; /* Smooth crisp light grey fallback text for comfortable viewing */
+}
+
+/* Responsive Viewports Framework Adapters */
+@media (max-width: 1024px) {
+  .moto-feature-container-light {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .moto-main-heading-light {
+    font-size: 36px;
+  }
+  .moto-feature-card-light {
+    padding: 36px;
+  }
+  .moto-bg-shape {
+    display: none;
+  } /* Hide heavy canvas graphics on small sizes */
+}
+
+@media (max-width: 768px) {
+  .moto-grid-column-light {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .moto-feature-section-light {
+    padding: 80px 16px;
+  }
+  .moto-main-heading-light {
+    font-size: 30px;
+  }
+}

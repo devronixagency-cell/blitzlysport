@@ -1,0 +1,195 @@
+/* PayPal Payment Component Styles */
+
+.paypal-payment-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 200px;
+}
+
+.paypal-button-container {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.paypal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  gap: 16px;
+}
+
+.paypal-loading .loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0070ba;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.paypal-loading p {
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.paypal-processing-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  border-radius: 12px;
+}
+
+.processing-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.processing-content .loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0070ba;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.processing-content p {
+  color: #333;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* PayPal Info Box */
+.paypal-info-box {
+  background: linear-gradient(135deg, #f5f9ff 0%, #e8f2ff 100%);
+  border: 1px solid #d1e5ff;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.paypal-info-box h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px 0;
+  color: #0070ba;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.paypal-info-box ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: none;
+}
+
+.paypal-info-box li {
+  position: relative;
+  margin-bottom: 8px;
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.paypal-info-box li::before {
+  content: '✓';
+  position: absolute;
+  left: -20px;
+  color: #0070ba;
+  font-weight: bold;
+}
+
+/* Payment Method Selector */
+.payment-method-selector {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.payment-method-option {
+  flex: 1;
+  padding: 16px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  background: white;
+}
+
+.payment-method-option:hover {
+  border-color: #0070ba;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 112, 186, 0.1);
+}
+
+.payment-method-option.active {
+  border-color: #0070ba;
+  background: #f5f9ff;
+  box-shadow: 0 4px 12px rgba(0, 112, 186, 0.15);
+}
+
+.payment-method-option .method-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.payment-method-option .method-name {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.payment-method-option .method-description {
+  display: block;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .payment-method-selector {
+    flex-direction: column;
+  }
+  
+  .paypal-payment-wrapper {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .paypal-button-container {
+    padding: 16px 0;
+  }
+  
+  .paypal-info-box {
+    padding: 12px;
+  }
+  
+  .paypal-info-box h4 {
+    font-size: 14px;
+  }
+  
+  .paypal-info-box li {
+    font-size: 13px;
+  }
+}

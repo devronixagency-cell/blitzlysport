@@ -1,0 +1,314 @@
+/* ═══════════════════════════════════════
+   PUFFIN SPORTS — SOCIAL BAR v3
+   Right-side fixed · 5 platforms · Toggle
+═══════════════════════════════════════ */
+
+:root {
+  --sb-red: #e5383b;
+  --sb-red-d: #c62828;
+  --sb-white: #ffffff;
+  --sb-dark: #ed1b24;
+  --sb-w: 58px;
+  --sb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── COLLAPSED TAB ── */
+.sb-tab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) translateX(0);
+  z-index: 10001;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+
+  width: 48px;
+  padding: 44px 0;
+  border-radius: 10px 0 0 10px;
+  border: none;
+  background: var(--sb-red);
+  cursor: pointer;
+  box-shadow: -3px 0 16px rgba(0, 0, 0, 0.22);
+  transition:
+    width 0.2s var(--sb-ease),
+    background 0.18s,
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.sb-tab:hover {
+  width: 34px;
+  background: var(--sb-red-d);
+}
+
+.sb-tab--hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) translateX(100%);
+}
+
+.sb-tab__label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: white;
+  white-space: nowrap;
+}
+
+.sb-tab__arrow {
+  color: rgba(255, 255, 255, 0.7);
+  transform: rotate(180deg);
+  /* pointing left = "open" */
+}
+
+/* ── MAIN BAR ── */
+.sb-bar {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%) translateX(0);
+  z-index: 10000;
+
+  width: var(--sb-w);
+  /* auto height to fit all 5 icons */
+  padding: 14px 0 16px;
+
+  background: var(--sb-dark);
+  border-radius: 14px 0 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-right: none;
+  box-shadow: -6px 0 32px rgba(0, 0, 0, 0.35);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+
+  transition:
+    transform 0.45s var(--sb-ease),
+    opacity 0.3s ease;
+}
+
+.sb-bar--closed {
+  transform: translateY(-50%) translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── COLLAPSE BUTTON (top of bar) ── */
+.sb-collapse {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: white !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    transform 0.18s;
+  flex-shrink: 0;
+}
+
+.sb-collapse:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--sb-white);
+  transform: scale(1.1);
+}
+
+/* ── VERTICAL LABEL ── */
+.sb-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: white !important;
+  white-space: nowrap;
+  margin-bottom: 14px;
+  user-select: none;
+}
+
+/* ── ICONS ── */
+.sb-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.sb-icon {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  text-decoration: none;
+  color: black;
+  background: white !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    color 0.2s,
+    background 0.2s,
+    transform 0.22s var(--sb-ease),
+    border-color 0.2s,
+    box-shadow 0.2s;
+  flex-shrink: 0;
+}
+
+.sb-icon:hover {
+  background: var(--brand, var(--sb-red));
+  border-color: transparent;
+  transform: translateX(-4px) scale(1.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ── TOOLTIP ── */
+.sb-icon__tooltip {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--sb-dark);
+  color: var(--sb-white);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-50%) translateX(4px);
+  transition:
+    opacity 0.18s,
+    transform 0.18s var(--sb-ease);
+  letter-spacing: 0.02em;
+}
+
+/* Arrow on tooltip */
+.sb-icon__tooltip::after {
+  content: "";
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 5px solid rgba(255, 255, 255, 0.1);
+}
+
+.sb-icon:hover .sb-icon__tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ── RESPONSIVE (Bottom Bar for Mobile) ── */
+@media (max-width: 640px) {
+  :root {
+    --sb-w: 100%; /* Full width on mobile */
+  }
+
+  /* Tab ko bottom center mein rakhein */
+  .sb-tab {
+    top: auto;
+    bottom: 0;
+    right: 50%;
+    transform: translateX(50%) translateY(0);
+    width: auto;
+    padding: 8px 20px;
+    flex-direction: row;
+    border-radius: 12px 12px 0 0;
+    height: 40px;
+  }
+
+  .sb-tab--hidden {
+    transform: translateX(50%) translateY(100%);
+    opacity: 0;
+  }
+
+  .sb-tab__label {
+    writing-mode: horizontal-tb;
+    transform: rotate(0);
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+
+  .sb-tab__arrow {
+    transform: rotate(-90deg); /* Pointing up to "open" */
+  }
+
+  /* Main Bar ko bottom mein horizontal karein */
+  .sb-bar {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    height: auto;
+    padding: 10px 15px;
+    flex-direction: row; /* Horizontal layout */
+    justify-content: space-between;
+    border-radius: 20px 20px 0 0;
+    transform: translateY(0);
+    border-left: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+
+  .sb-bar--closed {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  /* Collapse button ko side mein move karein */
+  .sb-collapse {
+    margin-bottom: 0;
+    transform: rotate(90deg); /* Pointing down to "close" */
+    order: 2; /* End mein dikhane ke liye */
+  }
+
+  .sb-icons {
+    flex-direction: row; /* Icons side-by-side */
+    gap: 12px;
+    flex-grow: 1;
+    justify-content: center;
+  }
+
+  .sb-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .sb-icon__tooltip,
+  .sb-label {
+    display: none;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --sb-w: 66px;
+  }
+  .sb-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+}

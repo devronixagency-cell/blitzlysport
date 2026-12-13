@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+.moto-proc-section {
+  position: relative;
+  /* Row and Column blueprint grid lines */
+  background-color: #fafafa;
+  background-image:
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.035) 1px, transparent 1px),
+    linear-gradient(to right, rgba(17, 24, 39, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+  padding: 100px 24px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.moto-proc-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header Configurations */
+.moto-proc-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.moto-proc-mini-tag {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ff0000;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.moto-proc-title {
+  font-size: 40px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.8px;
+  margin: 0 0 16px 0;
+}
+
+.moto-proc-orange-text {
+  color: #ff0000;
+}
+
+.moto-proc-sub {
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: #4b5563;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* 3-Column Grid Matrix Layout */
+.moto-proc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* NEW DESIGN: Cut-Corner Tech Shape Card (Using clip-path) */
+.moto-proc-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+
+  /* Creates the dynamic racing mechanical cut on Top-Right and Bottom-Left corners */
+  clip-path: polygon(
+    0 0,
+    calc(100% - 24px) 0,
+    100% 24px,
+    100% 100%,
+    24px 100%,
+    0 calc(100% - 24px)
+  );
+
+  padding: 40px 32px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  position: relative;
+
+  /* Super smooth hardware-accelerated transitions */
+  transition:
+    background-color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    border-color 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    transform 0.4s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* PURE MATTE BLACK HOVER EFFECT ACTIVATION */
+.moto-proc-card:hover {
+  background-color: black; /* Entire card background flips to Black */
+  border-color: black;
+  transform: translateY(-5px); /* Clean slight lift layout motion */
+  box-shadow: 0 25px 50px rgba(17, 24, 39, 0.2);
+}
+
+/* Top Bar containing Icon & Numbers */
+.moto-card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+/* Clean square minimalist bounding box for vectors */
+.moto-icon-wrapper {
+  color: #ff0000; /* Distinct orange vectors at default */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+/* On card hover, icons flip to crisp white to contrast beautifully against the black card background */
+.moto-proc-card:hover .moto-icon-wrapper {
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+/* Technical Serial Number Tags */
+.moto-step-number {
+  font-size: 17px;
+  font-weight: 700;
+  color: #9ca3af;
+  font-family: monospace; /* Gives a data-sheet/lab style appearance */
+  transition: color 0.3s ease;
+}
+
+.moto-proc-card:hover .moto-step-number {
+  color: #ff0000; /* Turns orange on activation for a smart look */
+}
+
+/* Details and Typography Configuration */
+.moto-proc-details {
+  width: 100%;
+  z-index: 2;
+}
+
+.moto-proc-card-heading {
+  font-size: 16px;
+  font-weight: 700;
+  color: black; /* Default solid dark title text */
+  letter-spacing: 0.5px;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+/* Heading inverts to white on black card hover */
+.moto-proc-card:hover .moto-proc-card-heading {
+  color: #ffffff;
+}
+
+.moto-proc-card-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #6b7280; /* Default readable grey body text */
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+/* Paragraph fades to high-end lighter silver/grey text on hover */
+.moto-proc-card:hover .moto-proc-card-desc {
+  color: white;
+}
+
+/* Decorative micro-line inside the cut corner area */
+.moto-card-corner-line {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  width: 1px;
+  height: 24px;
+  background-color: #e5e7eb;
+  transform: rotate(45deg);
+  transform-origin: top right;
+  transition: background-color 0.3s ease;
+}
+
+.moto-proc-card:hover .moto-card-corner-line {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Responsive Framework Breakpoints */
+@media (max-width: 1024px) {
+  .moto-proc-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 Columns on medium viewports */
+    gap: 20px;
+  }
+  .moto-proc-title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  .moto-proc-grid {
+    grid-template-columns: 1fr; /* Single column on mobiles */
+    gap: 20px;
+  }
+  .moto-proc-section {
+    padding: 70px 16px;
+  }
+  .moto-proc-title {
+    font-size: 26px;
+  }
+  .moto-proc-card {
+    padding: 35px 24px;
+  }
+}

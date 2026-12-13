@@ -1,0 +1,466 @@
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;600;700&family=Syne:wght@700;800&display=swap");
+
+/* ═══════════════════════════════════════════════
+   TESTIMONIALS — CARD SLIDER
+═══════════════════════════════════════════════ */
+
+:root {
+  --ts-accent: #cc1f1f;
+  --ts-black: #000000;
+  --ts-white: #ffffff;
+  --ts-gray-light: #f6f6f6;
+  --ts-gray-mid: #e4e4e4;
+  --ts-gray-text: #777777;
+  --ts-card-w: 420px;
+  --ts-card-gap: 24px;
+}
+
+.ts-section {
+  position: relative;
+  width: 100%;
+  background: var(--ts-white);
+  padding: 7rem 0 5rem;
+  overflow: hidden;
+  font-family: "Google Sans", sans-serif;
+}
+
+/* ── Deco large background number ── */
+.ts-deco-number {
+  position: absolute;
+  top: -1rem;
+  right: -1rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(10rem, 20vw, 18rem);
+  color: #f2f2f2;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  letter-spacing: -0.04em;
+}
+
+/* ════════════════════ HEADER ════════════════════ */
+.ts-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 4rem;
+  padding: 0 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.ts-header.ts-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ts-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: "Barlow", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--ts-accent);
+  margin-bottom: 1rem;
+}
+.ts-eyebrow-line {
+  display: block;
+  width: 28px;
+  height: 1.5px;
+  background: var(--ts-accent);
+  border-radius: 2px;
+  opacity: 0.65;
+}
+
+.ts-heading {
+  font-family: "Google Sans", sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3rem);
+  font-weight: 800;
+  color: var(--ts-black);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin: 0 0 1rem;
+}
+.ts-heading em {
+  font-style: normal;
+  color: var(--ts-accent);
+}
+
+.ts-subtext {
+  font-family: "Barlow", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ts-gray-text);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+/* ════════════════════ SLIDER OUTER ════════════════════ */
+.ts-slider-outer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* Edge fades */
+.ts-fade-left,
+.ts-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 160px;
+  z-index: 10;
+  pointer-events: none;
+}
+.ts-fade-left {
+  left: 0;
+  background: linear-gradient(to right, #fff 0%, transparent 100%);
+}
+.ts-fade-right {
+  right: 0;
+  background: linear-gradient(to left, #fff 0%, transparent 100%);
+}
+
+/* Scrollable track */
+.ts-track {
+  display: flex;
+  gap: var(--ts-card-gap);
+  overflow-x: scroll;
+  scrollbar-width: none;
+  cursor: grab;
+  padding: 20px 0 36px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.ts-track::-webkit-scrollbar {
+  display: none;
+}
+.ts-track:active {
+  cursor: grabbing;
+}
+
+.ts-track-padding {
+  flex: 0 0 calc((100vw - var(--ts-card-w)) / 2 - var(--ts-card-gap));
+  min-width: 80px;
+}
+
+/* ════════════════════ CARD ════════════════════ */
+.ts-card {
+  flex: 0 0 var(--ts-card-w);
+  background: black;
+  border: 1px solid var(--ts-gray-mid);
+  border-radius: 3px;
+  padding: 2.4rem 2.4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  scroll-snap-align: center;
+  position: relative;
+  overflow: hidden;
+  transition:
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+
+  /* stagger reveal */
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.ts-card.ts-card-in {
+  animation: ts-card-reveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes ts-card-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ts-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--ts-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ts-card:hover {
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.09);
+  transform: translateY(-6px);
+}
+.ts-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* ── Card top row ── */
+.ts-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ts-stars {
+  display: flex;
+  gap: 3px;
+}
+.ts-star {
+  width: 13px;
+  height: 13px;
+  color: var(--ts-accent);
+}
+
+.ts-sport-badge {
+  font-family: "Barlow", sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ts-accent);
+  border: 1px solid rgba(204, 31, 31, 0.35);
+  padding: 3px 10px;
+  border-radius: 2px;
+  background: rgba(204, 31, 31, 0.04);
+}
+
+/* ── Big quote mark ── */
+.ts-quote-icon {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 5rem;
+  color: #ebebeb;
+  line-height: 0.7;
+  user-select: none;
+  margin-bottom: -0.5rem;
+}
+
+/* ── Quote text ── */
+.ts-quote {
+  font-family: "Barlow", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 400;
+  line-height: 1.85;
+  color: white;
+  margin: 0;
+  quotes: none;
+  flex: 1;
+}
+
+/* ── Divider ── */
+.ts-card-divider {
+  height: 1px;
+  background: var(--ts-gray-mid);
+  width: 100%;
+}
+
+/* ── Author ── */
+.ts-author {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.ts-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ts-accent);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.ts-avatar span {
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.ts-author-text {
+  flex: 1;
+}
+
+.ts-author-name {
+  font-family: "Google Sans", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: white;
+  margin: 0 0 3px;
+  letter-spacing: 0.01em;
+}
+
+.ts-author-meta {
+  font-family: "Barlow", sans-serif;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: white;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+.ts-author-meta span {
+  color: white;
+  font-weight: 600;
+}
+
+/* ════════════════════ CONTROLS ════════════════════ */
+.ts-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+}
+
+.ts-arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ts-white);
+  border: 1.5px solid var(--ts-gray-mid);
+  color: var(--ts-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+.ts-arrow:hover:not(:disabled) {
+  background: var(--ts-black);
+  border-color: var(--ts-black);
+  color: var(--ts-white);
+  transform: scale(1.05);
+}
+.ts-arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+.ts-dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ts-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ccc;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ts-dot--active {
+  background: var(--ts-black);
+  width: 22px;
+  border-radius: 3px;
+}
+
+/* ════════════════════ STAT BAR ════════════════════ */
+.ts-stat-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+  margin-top: 4.5rem;
+  padding: 2.5rem 2rem;
+  border-top: 1px solid var(--ts-gray-mid);
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ts-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.ts-stat-num {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.4rem;
+  color: var(--ts-black);
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+.ts-stat-label {
+  font-family: "Barlow", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ts-gray-text);
+}
+.ts-stat-sep {
+  width: 1px;
+  height: 40px;
+  background: var(--ts-gray-mid);
+}
+
+/* ════════════════════ RESPONSIVE ════════════════════ */
+@media (max-width: 768px) {
+  .ts-section {
+    padding: 5rem 0 4rem;
+  }
+
+  :root {
+    --ts-card-w: 300px;
+    --ts-card-gap: 16px;
+  }
+
+  .ts-track-padding {
+    min-width: 24px;
+    flex: 0 0 24px;
+  }
+
+  .ts-fade-left,
+  .ts-fade-right {
+    width: 60px;
+  }
+
+  .ts-stat-bar {
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+  }
+  .ts-stat-num {
+    font-size: 1.8rem;
+  }
+
+  .ts-card {
+    padding: 1.8rem 1.6rem 1.5rem;
+  }
+  .ts-deco-number {
+    font-size: 8rem;
+  }
+}
+
+/* Infinite track — disable snap & pointer events so scroll is smooth */
+.ts-track--infinite {
+  scroll-snap-type: none;
+  pointer-events: none;
+  padding-bottom: 36px;
+}
+
+/* Re-enable pointer events on cards only (for hover pause) */
+.ts-track--infinite .ts-card {
+  pointer-events: auto;
+}

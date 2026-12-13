@@ -1,0 +1,48 @@
+.airbag-section {
+  background-color: #000;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+.airbag-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.airbag-image img {
+  width: 520px; /* ✅ This is the closest match to the reference image */
+  height: auto;
+  object-fit: cover;
+  filter: brightness(0.95);
+  z-index: 1;
+}
+
+.airbag-text-box {
+  position: absolute;
+  bottom: -50px;
+  background-color: #1a1a1a;
+  color: white;
+  padding: 25px 30px;
+  width: 340px;
+  text-align: left;
+  z-index: 2;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+
+.airbag-text-box h2 {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.airbag-text-box p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #ccc;
+}

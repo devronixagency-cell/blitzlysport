@@ -1,0 +1,252 @@
+.main-footer {
+  position: relative;
+  margin-top: auto;
+  padding: 38px 0 0;
+  border-top: 2px solid #e11b27;
+  background: #08090b;
+  color: #fff;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.main-footer-container {
+  display: grid;
+  width: min(100%, 1280px);
+  grid-template-columns: minmax(185px, 0.9fr) minmax(0, 3.1fr);
+  gap: 34px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.main-footer-top {
+  display: block;
+  margin: 0;
+}
+
+.main-footer-brand {
+  max-width: 300px;
+}
+
+.main-footer-logo {
+  display: block;
+  width: 230px;
+  max-width: 100%;
+  max-height: 78px;
+  margin-bottom: 13px;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1);
+}
+
+.main-footer-tagline {
+  max-width: 230px;
+  margin: 0;
+  color: #b7bdc4 !important;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.main-footer-content {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  margin: 2px 0 0;
+}
+
+.main-footer-section {
+  min-width: 0;
+}
+
+.main-footer-section h4 {
+  position: relative;
+  margin: 0 0 15px;
+  padding-bottom: 9px;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+}
+
+.main-footer-section h4::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 25px;
+  height: 2px;
+  background: #e11b27;
+  content: "";
+}
+
+.main-footer-section ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.main-footer-section li {
+  margin: 0 0 8px;
+}
+
+.main-footer-section a {
+  display: inline-block;
+  padding: 1px 0;
+  color: #bfc5cb;
+  font-size: 11px;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.main-footer-section a:hover {
+  transform: translateX(3px);
+  color: #fff;
+}
+
+.main-contact-info {
+  margin: 0;
+}
+
+.main-contact-info p {
+  margin: 0 0 9px;
+  color: #bfc5cb !important;
+  font-size: 11px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.main-payment-section {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 20px;
+  margin: 0;
+  padding: 16px 0;
+  border-top: 1px solid #292d31;
+}
+
+.main-payment-section h4 {
+  flex: 0 0 auto;
+  margin: 0;
+  color: #e2e5e8;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.main-payment-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.main-payment-card {
+  display: grid;
+  min-width: 48px;
+  min-height: 29px;
+  padding: 0 10px;
+  place-items: center;
+  border: 1px solid #34383d;
+  border-radius: 5px;
+  background: #15171a;
+  color: #d7dbe0;
+  font-size: 9px;
+  font-weight: 750;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.main-payment-card:hover {
+  border-color: #e11b27;
+  background: #1d1f22;
+}
+
+.main-footer-bottom {
+  grid-column: 1 / -1;
+  padding: 13px 0 15px;
+  border-top: 1px solid #292d31;
+}
+
+.main-footer-bottom-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.main-footer-bottom p {
+  margin: 0;
+  color: #959da5 !important;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.main-footer-bottom a {
+  color: #dce0e4 !important;
+}
+
+.main-footer-bottom a:hover {
+  color: #fff !important;
+}
+
+@media (max-width: 1000px) {
+  .main-footer-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 25px;
+    padding: 0 24px;
+  }
+
+  .main-footer-content {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .main-footer-brand {
+    max-width: 320px;
+  }
+}
+
+@media (max-width: 680px) {
+  .main-footer {
+    padding-top: 29px;
+  }
+
+  .main-footer-container {
+    gap: 22px;
+    padding: 0 18px;
+  }
+
+  .main-footer-logo {
+    width: 190px;
+    max-height: 66px;
+  }
+
+  .main-footer-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+  }
+
+  .main-footer-section h4 {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+
+  .main-footer-section a,
+  .main-contact-info p {
+    font-size: 10px;
+  }
+
+  .main-payment-section {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .main-footer-bottom-content {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main-footer-section a,
+  .main-payment-card {
+    transition: none;
+  }
+}

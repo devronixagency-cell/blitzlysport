@@ -1,0 +1,403 @@
+/* ============================================================
+   BusinessInfo.css — Payment & Shipping Section
+   Colors: White bg · Black text · Red accent (#CC1F1F)
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap");
+
+/* ── Variables ── */
+:root {
+  --red: #cc1f1f;
+  --red-dark: #a81818;
+  --red-faint: #fdf3f3;
+  --black: #0d0d0d;
+  --white: #ffffff;
+  --gray-50: #f9f9f9;
+  --gray-100: #f0f0f0;
+  --gray-200: #e0e0e0;
+  --gray-400: #9a9a9a;
+  --gray-600: #555555;
+
+  --font-display: "Bebas Neue", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Wrapper ── */
+.bi-wrapper {
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font-body);
+  padding: 80px 0;
+}
+
+/* ── Container ── */
+.bi-container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ── Section ── */
+.bi-section {
+  padding: 0;
+}
+
+/* ── Header ── */
+.bi-header {
+  margin-bottom: 48px;
+}
+
+.bi-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--red);
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.bi-eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  background: var(--red);
+  opacity: 0.4;
+}
+
+.bi-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  letter-spacing: 3px;
+  line-height: 1.05;
+  font-weight: 400;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.bi-title em {
+  color: var(--red);
+  font-style: normal;
+}
+
+.bi-subtitle {
+  font-size: 14px;
+  color: var(--gray-600);
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+/* ── Divider ── */
+.bi-divider {
+  border: none;
+  height: 1px;
+  background: var(--gray-200);
+  max-width: 80%;
+  margin: 72px auto;
+}
+
+/* ── Payment Grid ── */
+.pay-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--gray-200);
+  border: 1px solid var(--gray-200);
+  margin-bottom: 24px;
+}
+
+.pay-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 28px 24px;
+  background: var(--white);
+  cursor: default;
+  transition: background var(--transition);
+  overflow: hidden;
+}
+
+/* Red left-border accent that slides in */
+.pay-card__accent {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform var(--transition);
+}
+
+.pay-card:hover .pay-card__accent,
+.pay-card--active .pay-card__accent {
+  transform: scaleY(1);
+}
+
+.pay-card:hover,
+.pay-card--active {
+  background: var(--red-faint);
+}
+
+.pay-card__icon-box {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--gray-200);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--black);
+  background: var(--white);
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background var(--transition);
+}
+
+.pay-card:hover .pay-card__icon-box,
+.pay-card--active .pay-card__icon-box {
+  border-color: var(--red);
+  color: var(--red);
+  background: var(--red-faint);
+}
+
+.pay-card__body {
+  flex: 1;
+}
+
+.pay-card__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.pay-card__detail {
+  font-size: 12px;
+  color: var(--gray-600);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Accept Strip ── */
+.accept-strip {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--gray-200);
+  overflow: hidden;
+}
+
+.accept-strip__label {
+  flex-shrink: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+.accept-strip__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+}
+
+.accept-pill {
+  padding: 9px 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: var(--gray-600);
+  border-right: 1px solid var(--gray-200);
+  white-space: nowrap;
+  transition:
+    color var(--transition),
+    background var(--transition);
+  cursor: default;
+}
+
+.accept-pill:hover {
+  color: var(--red);
+  background: var(--red-faint);
+}
+
+/* ── Shipping Flow ── */
+.ship-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--gray-200);
+  margin-bottom: 32px;
+}
+
+.ship-step {
+  flex: 1;
+  padding: 32px 24px 28px;
+  background: var(--white);
+  border-right: 1px solid var(--gray-200);
+  transition: background var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ship-step:last-child {
+  border-right: none;
+}
+
+.ship-step:hover,
+.ship-step--active {
+  background-color: var(--red-faint) !important;
+}
+
+.ship-step__num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.ship-step__icon-box {
+  width: 44px;
+  height: 44px;
+  background: var(--red);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  transition:
+    background var(--transition),
+    transform var(--transition);
+}
+
+.ship-step:hover .ship-step__icon-box,
+.ship-step--active .ship-step__icon-box {
+  background: var(--red-dark);
+  transform: scale(1.06);
+}
+
+.ship-step__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--black);
+  margin: 0;
+}
+
+.ship-step__desc {
+  font-size: 12px;
+  color: var(--gray-600);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Arrow connector between steps */
+.ship-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.ship-connector svg {
+  position: absolute;
+  color: var(--red);
+  background: var(--white);
+  padding: 2px;
+  border-radius: 50%;
+}
+
+/* ── Trust Row ── */
+.trust-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--gray-400);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.trust-item__icon {
+  color: var(--red);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .pay-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ship-flow {
+    flex-direction: column;
+  }
+
+  .ship-step {
+    border-right: none;
+    border-bottom: 1px solid var(--gray-200);
+  }
+
+  .ship-step:last-child {
+    border-bottom: none;
+  }
+
+  .ship-connector {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .bi-wrapper {
+    padding: 48px 0;
+  }
+
+  .bi-container {
+    padding: 0 20px;
+  }
+
+  .pay-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bi-divider {
+    margin: 48px auto;
+  }
+
+  .accept-strip {
+    flex-wrap: wrap;
+  }
+
+  .trust-row {
+    gap: 16px;
+  }
+}

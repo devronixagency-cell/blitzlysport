@@ -1,0 +1,218 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+.clothing-hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Inter", sans-serif;
+  background-color: #060606; /* Ultra-dark fallback background */
+}
+
+/* Background Video */
+.clothing-hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  filter: brightness(0.75) contrast(1.1); /* Tweaks a dark video to make shadows richer */
+}
+
+/* Tech Mesh Overlay (Optional - creates a subtle premium grid texture) */
+.clothing-hero-mesh {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-image:
+    linear-gradient(rgba(18, 18, 18, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 18, 18, 0.3) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.4;
+}
+
+/* Advanced Dark Cinematic Overlay */
+.clothing-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  /* Dark vignette effect: clearer in the center, heavy on the edges and bottom */
+  background: radial-gradient(
+    circle at center,
+    rgba(6, 6, 6, 0.4) 0%,
+    rgba(6, 6, 6, 0.8) 70%,
+    rgba(6, 6, 6, 0.95) 100%
+  );
+  /* Mix-blend ensures the dark colors sink naturally into the video layers */
+  mix-blend-mode: multiply;
+}
+
+/* Content */
+.clothing-hero-content {
+  position: relative;
+  z-index: 4; /* Keeps content strictly on top of all overlays */
+  max-width: 1000px;
+  text-align: center;
+  padding: 0 24px;
+  color: #ffffff;
+}
+
+/* Glow Badge */
+.clothing-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.badge-dot {
+  width: 6px;
+  height: 6px;
+  background-color: #ff4500; /* Safety Neon Orange pop against dark backdrop */
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 12px #ff4500;
+}
+
+/* Typography with Crisp Light Gradient */
+.clothing-hero-content h1 {
+  font-size: 82px;
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: -1.5px;
+  color: white;
+}
+
+.gradient-text {
+  /* Gives the main title text a metallic sheen that shines over dark video */
+  background: linear-gradient(180deg, #ffffff 40%, #a6a6a6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.clothing-hero-content p {
+  font-size: 19px;
+  line-height: 1.7;
+  max-width: 700px;
+  margin: 0 auto 40px;
+  color: #b3b3b3; /* Softer gray text preserves elite hierarchy */
+  font-weight: 400;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); /* Guarantees readability */
+}
+
+.clothing-hero-content p strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Creative Action Button */
+.clothing-hero-btn {
+  position: relative;
+  padding: 18px 44px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.clothing-hero-btn span {
+  position: relative;
+  z-index: 2;
+  transition: color 0.4s ease;
+}
+
+.clothing-hero-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: #ffffff;
+  transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 1;
+}
+
+/* Hover States */
+.clothing-hero-btn:hover {
+  border-color: #ffffff;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+}
+
+.clothing-hero-btn:hover::before {
+  width: 100%;
+}
+
+.clothing-hero-btn:hover span {
+  color: #060606;
+}
+
+/* Responsive Scaling */
+@media (max-width: 992px) {
+  .clothing-hero-content h1 {
+    font-size: 64px;
+  }
+
+  .clothing-hero-content p {
+    font-size: 17px;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 768px) {
+  .clothing-hero {
+    height: 85vh;
+  }
+
+  .clothing-hero-content h1 {
+    font-size: 46px;
+    letter-spacing: -0.5px;
+  }
+
+  .clothing-hero-content p {
+    font-size: 16px;
+  }
+
+  .clothing-hero-btn {
+    padding: 15px 36px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .clothing-hero-content h1 {
+    font-size: 36px;
+  }
+
+  .clothing-hero-badge {
+    font-size: 11px;
+    padding: 6px 14px;
+  }
+}

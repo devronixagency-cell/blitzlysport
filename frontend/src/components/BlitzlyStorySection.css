@@ -1,0 +1,282 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+.blitz-story-section {
+  position: relative;
+  background-color: #fafafa;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.1) 0,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.1) 0,
+      rgba(0, 0, 0, 0.09) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+  background-size: 40px 40px;
+  background-position: center center;
+  padding: 100px 24px; /* Perfectly structured to remove any dead space block voids */
+  font-family: "Plus Jakarta Sans", sans-serif;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.blitz-story-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* LEFT SIDE IMAGE LAYERING MECHANICS */
+.blitz-story-visual-wrap {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* FIX: Pure Matte Black backing block wrapper precisely shifting behind image */
+.blitz-matte-black-backing {
+  position: absolute;
+  top: 20px;
+  left: -20px;
+  right: 20px;
+  bottom: 40px;
+  background-color: black; /* Pure Matte Black */
+  z-index: 1;
+  /* Bottom-left precision custom race cut corner configuration */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 40px 100%, 0 calc(100% - 40px));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.blitz-story-visual-wrap:hover .blitz-matte-black-backing {
+  transform: translate(6px, -6px); /* Interactive movement layout */
+}
+
+/* Foreground Image Cutting Bounds Container */
+.blitz-image-cut-frame {
+  position: relative;
+  width: 100%;
+  height: 440px; /* Reduced vertical length to prevent image stretching */
+  z-index: 2;
+}
+
+.blitz-raw-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    filter 0.4s ease,
+    transform 0.6s ease;
+}
+
+.blitz-story-visual-wrap:hover .blitz-raw-image {
+  filter: grayscale(0) contrast(1); /* Color pops up on focus */
+  transform: scale(1.02);
+}
+
+/* Telemetry Badge intersecting perfectly onto the black framework */
+.blitz-telemetry-badge {
+  position: absolute;
+  bottom: 20px;
+  right: 0px;
+  background-color: #111827;
+  color: #ffffff;
+  padding: 16px 24px;
+  display: flex;
+  flex-direction: column;
+  z-index: 3;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-left: 3px solid #ff4500;
+}
+
+.blitz-telemetry-num {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.blitz-telemetry-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  color: #9ca3af;
+  letter-spacing: 1px;
+}
+
+/* RIGHT SIDE CONTENT ARRAYS */
+.blitz-story-content-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.blitz-story-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.blitz-meta-dash {
+  width: 16px;
+  height: 2px;
+  background-color: #111827;
+}
+
+.blitz-meta-text {
+  font-size: 11px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: 1.5px;
+}
+
+.blitz-story-heading {
+  font-size: 36px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -1px;
+  margin: 0 0 20px 0;
+}
+
+.blitz-heading-invert {
+  background-color: black;
+  color: #ffffff;
+  padding: 2px 10px;
+  display: inline-block;
+  transform: skewX(-6deg);
+}
+
+.blitz-story-paragraph {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #374151;
+  margin: 0 0 14px 0;
+}
+
+.blitz-story-paragraph.secondary-para {
+  color: #6b7280;
+  margin-bottom: 28px;
+}
+
+/* Feature Grid Content blocks */
+.blitz-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px 20px;
+  width: 100%;
+  margin-bottom: 35px;
+}
+
+.blitz-value-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.blitz-val-icon-box {
+  background-color: #f3f4f6;
+  color: #111827;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.blitz-value-item:hover .blitz-val-icon-box {
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.blitz-val-texts h4 {
+  font-size: 12px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 4px 0;
+}
+
+.blitz-val-texts p {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Call to Action Button */
+.blitz-action-btn {
+  background-color: #111827;
+  color: #ffffff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  align-self: flex-start;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.blitz-btn-arrow {
+  transition: transform 0.3s ease;
+}
+
+.blitz-action-btn:hover {
+  background-color: #ff4500;
+  transform: translateY(-2px);
+}
+
+.blitz-action-btn:hover .blitz-btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Responsive Viewports */
+@media (max-width: 1024px) {
+  .blitz-story-container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+  .blitz-matte-black-backing {
+    top: 16px;
+    left: -16px;
+    right: 16px;
+    bottom: -16px;
+  }
+  .blitz-image-cut-frame {
+    height: 400px;
+  }
+}
+
+@media (max-width: 640px) {
+  .blitz-story-section {
+    padding: 60px 16px;
+  }
+  .blitz-story-heading {
+    font-size: 28px;
+  }
+  .blitz-values-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .blitz-action-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

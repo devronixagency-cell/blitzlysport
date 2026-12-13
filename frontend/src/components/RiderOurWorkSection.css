@@ -1,0 +1,224 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap");
+
+.premium-work-section {
+  position: relative;
+  background-color: white !important; /* Premium Off-White Canvas */
+  padding: 120px 0;
+  overflow: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+/* Subtle background illumination tailored for light mode */
+.glow-backdrop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 700px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.02) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Header Design */
+.work-title-area {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-subtitle {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #ff4500; /* Bold Red-Orange Accent */
+  margin-bottom: 12px;
+}
+
+.work-title-area h2 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: #111111; /* Clean Solid Black */
+  margin: 0;
+}
+
+/* Slider Track Settings */
+.work-slider-track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  overflow-x: auto;
+  cursor: grab;
+  user-select: none;
+  padding: 40px 0;
+  scrollbar-width: none;
+}
+
+.work-slider-track::-webkit-scrollbar {
+  display: none;
+}
+
+.work-slider-track.is-grabbing {
+  cursor: grabbing;
+}
+
+/* Frame Layout Spacers */
+.slider-spacer {
+  flex: 0 0 calc(50vw - 200px);
+  height: 1px;
+}
+
+/* Video Card Structure */
+.video-card {
+  position: relative;
+  flex: 0 0 340px;
+  height: 500px;
+  border-radius: 20px;
+  overflow: hidden;
+  transform: scale(0.9);
+  opacity: 0.35;
+  transition:
+    transform 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.video-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+/* Card Shade Overlays - Ensures white card text is crisp against dynamic video frames */
+.card-tint-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.85)
+  );
+  transition: opacity 0.6s ease;
+}
+
+/* Active Focused Card Styles */
+.video-card.active-card {
+  transform: scale(1.08);
+  opacity: 1;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+}
+
+.video-card.active-card .card-tint-overlay {
+  opacity: 0.55;
+}
+
+.video-card.active-card video {
+  transform: scale(1.04);
+}
+
+/* Card Text Contexts */
+.card-info-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transform: translateY(15px);
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.video-card.active-card .card-info-overlay {
+  transform: translateY(0);
+}
+
+.card-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #ffffff;
+  opacity: 0;
+  transition:
+    opacity 0.6s ease,
+    color 0.6s ease;
+}
+
+.video-card.active-card .card-tag {
+  opacity: 0.85;
+}
+
+.card-title {
+  font-size: 50px !important;
+  font-weight: 800;
+  color: #ffffff !important;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Progress Tracker Components */
+.custom-progress-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 40px;
+  position: relative;
+  color: white;
+  z-index: 2;
+}
+
+.custom-progress-track {
+  width: 140px;
+  height: 4px;
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.custom-progress-thumb {
+  height: 100%;
+  width: 0%;
+  background-color: #111111; /* Sleek structural black progress line */
+  border-radius: 10px;
+  transition: width 0.2s ease-out;
+}
+
+/* Responsive Adaptive Viewports */
+@media (max-width: 768px) {
+  .premium-work-section {
+    padding: 80px 0;
+  }
+
+  .video-card {
+    flex: 0 0 280px;
+    height: 420px;
+  }
+
+  .slider-spacer {
+    flex: 0 0 calc(50vw - 140px);
+  }
+
+  .card-title {
+    font-size: 24px;
+  }
+}

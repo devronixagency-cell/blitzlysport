@@ -1,0 +1,247 @@
+/* ─── DESIGN SYSTEM VARIABLES ─── */
+:root {
+  --blitz-white: #ffffff;
+  --blitz-black: #111111;
+  --blitz-gray-dark: #444444;
+  --blitz-gray-light: #f5f5f5;
+  --blitz-border: #e0e0e0;
+  --blitz-transition: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ─── SECTION RESET & CONTAINER ─── */
+.blitz-pillars-section {
+  background-color: var(--blitz-white);
+  color: var(--blitz-black);
+  padding: 120px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overflow: hidden;
+}
+
+.blitz-pillars-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ─── MODERN ASYMMETRIC LAYOUT ─── */
+.blitz-pillars-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ─── LEFT PANEL (STICKY INTRO) ─── */
+.blitz-sticky-content {
+  position: sticky;
+  top: 60px;
+}
+
+.blitz-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--blitz-gray-dark);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.blitz-section-title {
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px 0;
+  text-transform: uppercase;
+}
+
+.blitz-section-desc {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--blitz-gray-dark);
+  margin-bottom: 48px;
+  max-width: 380px;
+}
+
+/* LEFT NAV TABS */
+.blitz-pillar-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 320px;
+}
+
+.blitz-tab-btn {
+  display: flex;
+  align-items: center;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--blitz-border);
+  padding: 12px 0;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.4s var(--blitz-transition);
+}
+
+.blitz-tab-num {
+  font-size: 13px;
+  font-weight: 700;
+  color: #aaa;
+  width: 40px;
+  transition: color 0.3s ease;
+}
+
+.blitz-tab-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #aaa;
+  transition: color 0.3s ease;
+}
+
+.blitz-tab-btn.is-active {
+  border-bottom-color: var(--blitz-black);
+}
+
+.blitz-tab-btn.is-active .blitz-tab-num,
+.blitz-tab-btn.is-active .blitz-tab-title {
+  color: var(--blitz-black);
+}
+
+/* ─── RIGHT PANEL (STACKED STRUCTURAL CARDS) ─── */
+.blitz-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.blitz-pillar-card {
+  position: relative;
+  background-color: var(--blitz-white);
+  border: 1px solid var(--blitz-border);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
+  transition: transform 0.4s var(--blitz-transition), box-shadow 0.4s var(--blitz-transition);
+}
+
+/* Hover & Active highlights */
+.blitz-pillar-card:hover,
+.blitz-pillar-card.is-highlighted {
+  border-color: var(--blitz-black);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+}
+
+/* Header Elements Inside Card */
+.blitz-card-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  min-height: 100px;
+}
+
+.blitz-card-index {
+  font-size: 14px;
+  font-weight: 700;
+  color: #bbb;
+}
+
+.blitz-card-icon {
+  font-size: 28px;
+  color: var(--blitz-black);
+}
+
+/* Main Body Content Inside Card */
+.blitz-card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.blitz-card-tagline {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--blitz-gray-dark);
+  margin-bottom: 8px;
+}
+
+.blitz-card-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.blitz-card-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--blitz-gray-dark);
+  margin: 0;
+}
+
+/* Architectural accent animation drawn on interaction */
+.blitz-card-border-draw {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 0;
+  height: 2px;
+  background-color: var(--blitz-black);
+  transition: width 0.4s var(--blitz-transition);
+}
+
+.blitz-pillar-card:hover .blitz-card-border-draw,
+.blitz-pillar-card.is-highlighted .blitz-card-border-draw {
+  width: 60px;
+}
+
+/* ─── RESPONSIVE RECONSTRUCTION ─── */
+@media (max-width: 991px) {
+  .blitz-pillars-layout {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  
+  .blitz-sticky-content {
+    position: static;
+  }
+  
+  .blitz-pillar-tabs {
+    display: none; /* Simplifies layout on mobile platforms */
+  }
+  
+  .blitz-section-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .blitz-pillars-section {
+    padding: 60px 0;
+  }
+  
+  .blitz-pillars-container {
+    padding: 0 24px;
+  }
+  
+  .blitz-pillar-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px;
+  }
+  
+  .blitz-card-header {
+    flex-direction: row-reverse;
+    align-items: center;
+    min-height: auto;
+    border-bottom: 1px solid var(--blitz-gray-light);
+    padding-bottom: 16px;
+  }
+  
+  .blitz-section-title {
+    font-size: 36px;
+  }
+}

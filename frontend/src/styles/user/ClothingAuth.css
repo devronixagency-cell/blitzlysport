@@ -1,0 +1,302 @@
+/* --- ClothingAuth.css: Premium, Unique Signup Page (Black & White Only) --- */
+
+body, html {
+  background: #111;
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #111;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated geometric background */
+.auth-container::before {
+  content: '';
+  position: absolute;
+  top: -10%; left: -10%;
+  width: 120vw; height: 120vh;
+  background: repeating-linear-gradient(135deg, #fff2 0 2px, transparent 2px 40px);
+  opacity: 0.10;
+  z-index: 0;
+  animation: bgmove 18s linear infinite;
+}
+@keyframes bgmove {
+  0% { transform: translate(0,0); }
+  100% { transform: translate(-40px, -40px); }
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255,255,255,0.10);
+  border-radius: 22px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22), 0 1.5px 4px rgba(0,0,0,0.12);
+  padding: 54px 38px 36px 38px;
+  margin: 32px 0;
+  position: relative;
+  backdrop-filter: blur(18px) saturate(1.2);
+  border: 1.5px solid rgba(255,255,255,0.18);
+  z-index: 1;
+  transition: box-shadow 0.3s;
+}
+
+.auth-header h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 0.18em;
+  letter-spacing: -1.5px;
+  text-shadow: 0 2px 16px #0008;
+}
+.auth-header p {
+  color: #e0e0e0;
+  font-size: 1.13rem;
+  margin-bottom: 2em;
+  font-weight: 500;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+}
+.form-row {
+  display: flex;
+  gap: 1em;
+}
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  position: relative;
+}
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.form-input {
+  width: 100%;
+  padding: 1.1em 2.5em 1.1em 1em;
+  border: 1.5px solid #444;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.08);
+  font-size: 1.08rem;
+  color: #fff;
+  transition: border 0.2s, box-shadow 0.2s, background 0.2s;
+  outline: none;
+  font-weight: 500;
+  box-shadow: 0 1px 8px #0002;
+}
+.form-input:focus {
+  border: 1.5px solid #fff;
+  background: rgba(255,255,255,0.16);
+  box-shadow: 0 0 0 2px #fff2;
+}
+.form-input.error {
+  border: 1.5px solid #fff;
+  background: rgba(255,255,255,0.18);
+  color: #fff;
+}
+.input-icon {
+  position: absolute;
+  right: 1em;
+  color: #bbb;
+  font-size: 1.1em;
+  pointer-events: none;
+}
+.password-toggle {
+  position: absolute;
+  right: 0.5em;
+  background: none;
+  border: none;
+  font-size: 1.1em;
+  color: #bbb;
+  cursor: pointer;
+  padding: 0 0.5em;
+  transition: color 0.2s;
+}
+.password-toggle:hover {
+  color: #fff;
+}
+/* Floating label effect */
+.form-group label {
+  position: absolute;
+  left: 1.1em;
+  top: 1.1em;
+  color: #bbb;
+  font-size: 1.01em;
+  pointer-events: none;
+  background: transparent;
+  transition: all 0.18s cubic-bezier(.4,0,.2,1);
+  z-index: 2;
+  padding: 0 0.2em;
+}
+.form-input:focus + .input-icon + label,
+.form-input:not(:placeholder-shown) + .input-icon + label,
+.form-input:focus + label,
+.form-input:not(:placeholder-shown) + label {
+  top: -0.85em;
+  left: 0.8em;
+  font-size: 0.89em;
+  color: #fff;
+  background: #111;
+  border-radius: 6px;
+  padding: 0 0.4em;
+  font-weight: 600;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 1.01em;
+  color: #eee;
+  cursor: pointer;
+  font-weight: 500;
+}
+.checkbox-label input[type="checkbox"] {
+  accent-color: #fff;
+  width: 1.1em;
+  height: 1.1em;
+  margin-right: 0.4em;
+}
+.terms-link {
+  color: #fff;
+  text-decoration: underline;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+.terms-link:hover {
+  color: #bbb;
+}
+.auth-btn.primary {
+  background: #fff;
+  color: #111;
+  border: none;
+  border-radius: 10px;
+  padding: 1.1em 0;
+  font-size: 1.13rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-top: 0.5em;
+  box-shadow: 0 2px 16px #0003;
+  transition: background 0.2s, box-shadow 0.2s, transform 0.13s;
+  position: relative;
+  overflow: hidden;
+  text-transform: uppercase;
+  animation: btnpop 0.7s cubic-bezier(.4,0,.2,1);
+}
+@keyframes btnpop {
+  0% { transform: scale(0.95); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.auth-btn.primary:hover, .auth-btn.primary:focus {
+  background: #eaeaea;
+  box-shadow: 0 6px 24px #0004;
+  transform: translateY(-2px) scale(1.02);
+}
+.auth-btn.primary.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+.btn-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-size: 1em;
+}
+.spinner {
+  width: 1.2em;
+  height: 1.2em;
+  border: 2.5px solid #fff;
+  border-top: 2.5px solid #111;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.alert {
+  padding: 0.8em 1em;
+  border-radius: 8px;
+  font-size: 1.01em;
+  margin-bottom: 0.7em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  font-weight: 600;
+  animation: fadeIn 0.4s;
+  box-shadow: 0 2px 8px #0002;
+}
+.alert-error {
+  background: rgba(255,255,255,0.13);
+  color: #fff;
+  border: 1.2px solid #fff2;
+}
+.alert-success {
+  background: rgba(255,255,255,0.13);
+  color: #fff;
+  border: 1.2px solid #fff2;
+}
+.alert-icon {
+  font-size: 1.2em;
+}
+.error-message {
+  color: #fff;
+  font-size: 0.97em;
+  margin-top: 0.2em;
+  margin-left: 0.1em;
+  animation: shake 0.3s;
+  font-weight: 600;
+}
+@keyframes shake {
+  0% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+  100% { transform: translateX(0); }
+}
+.auth-footer {
+  margin-top: 2.5em;
+  text-align: center;
+  font-size: 1.09em;
+  color: #eee;
+  font-weight: 500;
+}
+.auth-link {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  margin-left: 0.2em;
+  transition: color 0.2s;
+}
+.auth-link:hover {
+  color: #bbb;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .auth-wrapper {
+    padding: 28px 8px 18px 8px;
+    max-width: 98vw;
+  }
+  .auth-cards {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+  }
+} 

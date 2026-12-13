@@ -1,0 +1,267 @@
+/* ─── DESIGN SYSTEM VARIABLES ─── */
+:root {
+  --blitz-white: #ffffff;
+  --blitz-black: #111111;
+  --blitz-gray-dark: #333333;
+  --blitz-gray-muted: #888888;
+  --blitz-bg-light: #fafafa;
+  --blitz-border-color: #e5e5e5;
+  --blitz-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── MAIN WRAPPER SECTION ─── */
+.blitz-quality-section {
+  background-color: var(--blitz-white);
+  color: var(--blitz-black);
+  padding: 140px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  position: relative;
+}
+
+.blitz-quality-container {
+  max-width: 1340px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ─── UPPER GRID (HEADER SECTION) ─── */
+.blitz-quality-header-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 60px;
+  border-bottom: 1px solid var(--blitz-black);
+  padding-bottom: 60px;
+  margin-bottom: 60px;
+  align-items: flex-end;
+}
+
+.blitz-quality-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--blitz-gray-muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.blitz-quality-main-title {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.blitz-quality-light-text {
+  font-weight: 300;
+  color: #555;
+}
+
+.blitz-quality-intro-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.blitz-quality-lead-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--blitz-black);
+  font-weight: 500;
+  margin: 0;
+}
+
+.blitz-quality-sub-desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--blitz-gray-dark);
+  margin: 0;
+}
+
+/* ─── LOWER GRID (3-COLUMN PROTOCOL DATA STRUCTURE) ─── */
+.blitz-quality-body-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--blitz-border-color);
+  border-left: 1px solid var(--blitz-border-color);
+}
+
+.blitz-quality-panel {
+  border-right: 1px solid var(--blitz-border-color);
+  border-bottom: 1px solid var(--blitz-border-color);
+  padding: 50px 40px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background-color: var(--blitz-white);
+  transition: background-color 0.4s var(--blitz-ease);
+}
+
+.blitz-quality-panel:hover {
+  background-color: var(--blitz-bg-light);
+}
+
+.blitz-panel-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--blitz-gray-muted);
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+/* COLUMN 1 specific: project brief block styles */
+.blitz-badge-block {
+  margin-bottom: 30px;
+}
+
+.blitz-badge-icon-wrapper {
+  font-size: 32px;
+  color: var(--blitz-black);
+  margin-bottom: 15px;
+}
+
+.blitz-badge-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 0 0 4px 0;
+  letter-spacing: -0.01em;
+}
+
+.blitz-badge-subtitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--blitz-gray-dark);
+  margin: 0;
+}
+
+.blitz-panel-narrative {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--blitz-gray-dark);
+  margin: auto 0 0 0;
+}
+
+/* COLUMN 2 specific: Clean structured checklist styles */
+.blitz-protocols-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.blitz-protocol-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.blitz-check-box {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--blitz-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--blitz-white);
+}
+
+.blitz-icon-check {
+  font-size: 9px;
+  color: var(--blitz-black);
+}
+
+.blitz-protocol-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--blitz-black);
+}
+
+/* COLUMN 3 specific: Right side performance metric entries */
+.blitz-metrics-panel {
+  gap: 35px;
+}
+
+.blitz-metric-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.blitz-metric-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.blitz-metric-icon {
+  font-size: 18px;
+  color: var(--blitz-black);
+}
+
+.blitz-metric-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.blitz-metric-text {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--blitz-gray-dark);
+  margin: 0;
+  padding-left: 30px;
+}
+
+/* ─── RESPONSIVE SYSTEM ADAPTABILITY ─── */
+@media (max-width: 1100px) {
+  .blitz-quality-header-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-bottom: 40px;
+    margin-bottom: 40px;
+  }
+
+  .blitz-quality-intro-col {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .blitz-quality-body-grid {
+    grid-template-columns: 1fr; /* Formats panels into clean full-width modules */
+  }
+
+  .blitz-quality-panel {
+    padding: 40px 30px;
+  }
+  
+  .blitz-panel-tag {
+    margin-bottom: 24px;
+  }
+}
+
+@media (max-width: 640px) {
+  .blitz-quality-section {
+    padding: 80px 0;
+  }
+
+  .blitz-quality-container {
+    padding: 0 24px;
+  }
+
+  .blitz-quality-main-title {
+    font-size: 36px;
+  }
+
+  .blitz-metric-text {
+    padding-left: 0; /* Drops nested spacing on mobile screens */
+  }
+}

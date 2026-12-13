@@ -1,0 +1,452 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   DESIGN SYSTEM & VARIABLES (Clean Premium White Theme with Matte Accents)
+   ───────────────────────────────────────────────────────────────────────── */
+:root {
+  --ms-bg-base: #ffffff;             /* Crisp Pure White Background */
+  --ms-bg-surface: #f8f9fa;          /* Sleek Light Gray Panel Base */
+  --ms-bg-surface-elevated: #111111; /* Strong Matte Black for Active Elements */
+  --ms-brand-accent: #ff2e2e;        /* High-Visibility Racing Red */
+  --ms-text-primary: #111111;        /* Dark Charcoal for high readability */
+  --ms-text-muted: #6c757d;          /* Soft slate tone for metadata */
+  --ms-border: #e9ecef;              /* Subtle frame dividers */
+  --ms-font-display: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --ms-transition-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ms-section {
+ 
+  color: var(--ms-text-primary);
+  font-family: var(--ms-font-display);
+  padding: 120px 24px;
+  position: relative;
+  overflow: hidden;
+  background-color: #fafafa;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0, 0, 0, 0.1) 0,
+      rgba(0, 0, 0, 0.03) 1px,
+      transparent 1px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.1) 0,
+      rgba(0, 0, 0, 0.09) 1px,
+      transparent 1px,
+      transparent 20px
+    );
+}
+
+.container-width {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* Subtle architectural grid lines */
+.ms-grid-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(to right, rgba(0,0,0,0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.015) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 85%);
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   HEADER ARCHITECTURE
+   ───────────────────────────────────────────────────────────────────────── */
+.ms-header {
+  margin-bottom: 70px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(25px);
+  transition: transform 0.7s var(--ms-transition-smooth), opacity 0.7s ease;
+}
+
+.ms-header.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ms-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ms-bg-surface);
+  border: 1px solid var(--ms-border);
+  padding: 6px 14px;
+  border-radius: 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #111111;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.ms-badge-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--ms-brand-accent);
+  border-radius: 50%;
+}
+
+.ms-main-title {
+  font-size: clamp(32px, 4.5vw, 44px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px 0;
+  color: #000000;
+}
+
+.ms-main-title span {
+  color: black;
+}
+
+.ms-lead-paragraph {
+  max-width: 760px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #495057;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   WORKSPACE DYNAMIC SPLIT LAYOUT
+   ───────────────────────────────────────────────────────────────────────── */
+.ms-workspace {
+  display: grid;
+  grid-template-columns: 410px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* LEFT PANEL - INTERACTIVE TABS ROW */
+.ms-control-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ms-selector-card {
+  background: var(--ms-bg-surface);
+  border: 1px solid var(--ms-border);
+  padding: 22px 24px;
+  border-radius: 8px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  color: #111111;
+  transition: all 0.25s var(--ms-transition-smooth);
+}
+
+/* Tab Hover Effect: Turns slightly dark with border feedback */
+.ms-selector-card:hover {
+  background: #f1f3f5;
+  transform: translateX(4px);
+  border-color: #ced4da;
+}
+
+/* Active Tab Status: Switches clean white base out for Solid Professional Matte Black */
+.ms-selector-card.is-active {
+  background: var(--ms-bg-surface-elevated);
+  border-color: var(--ms-bg-surface-elevated);
+  color: #ffffff;
+  box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.15);
+}
+
+.ms-card-indicator {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 0%;
+  background-color: var(--ms-brand-accent);
+  transition: height 0.25s ease;
+}
+
+.ms-selector-card.is-active .ms-card-indicator {
+  height: 50%;
+}
+
+.ms-card-idx {
+  font-size: 18px;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.15);
+  margin-right: 20px;
+  transition: color 0.25s ease;
+}
+
+.ms-selector-card.is-active .ms-card-idx {
+  color: var(--ms-brand-accent);
+}
+
+.ms-card-meta {
+  flex-grow: 1;
+}
+
+.ms-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: inherit;
+  margin: 0 0 4px 0;
+}
+
+.ms-card-tagline {
+  font-size: 13px;
+  color: var(--ms-text-muted);
+  margin: 0;
+}
+
+.ms-selector-card.is-active .ms-card-tagline {
+  color: #adb5bd;
+}
+
+.ms-card-arrow {
+  font-size: 16px;
+  color: var(--ms-text-muted);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: all 0.2s ease;
+}
+
+.ms-selector-card:hover .ms-card-arrow,
+.ms-selector-card.is-active .ms-card-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ms-selector-card.is-active .ms-card-arrow {
+  color: var(--ms-brand-accent);
+}
+
+/* RIGHT PANEL - STRUCTURAL INFO VIEW */
+.ms-display-panel {
+  background: var(--ms-bg-surface);
+  border: 1px solid var(--ms-border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Image aur Text ka balance */
+  min-height: 480px;
+  box-shadow: 0 15px 30px -10px rgba(0,0,0,0.08);
+  transition: opacity 0.15s ease;
+}
+
+.panel-enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+.panel-leave {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* Image container se gap khatam karne ke liye */
+.ms-showcase-visual {
+  position: relative;
+  overflow: hidden;
+  background: #f1f3f5;
+  display: flex; /* Image ko poora fill karne ke liye */
+}
+
+.ms-showcase-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Image ko stretch kiye bina fit karega */
+  display: block;
+}
+.ms-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 50%, var(--ms-bg-surface) 100%);
+}
+
+.ms-giant-watermark {
+  position: absolute;
+  bottom: -15px;
+  left: 10px;
+  font-size: 120px;
+  font-weight: 900;
+  color: rgba(0, 0, 0, 0.02);
+  line-height: 1;
+  user-select: none;
+}
+
+/* Details container ke padding ko control kiya hai */
+.ms-showcase-details {
+  padding: 32px; /* Gap kam karne ke liye padding thori kam ki */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Content ko evenly space karega */
+}
+/* Header aur Text ke darmiyan ka gap */
+.ms-details-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px; /* Gap kam kiya */
+}
+
+.ms-details-icon {
+  font-size: 24px;
+}
+
+.ms-details-header h4 {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--ms-text-muted);
+  margin: 0;
+  font-weight: 700;
+}
+
+.ms-details-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #343a40;
+  margin: 0 0 24px 0;
+}
+
+.ms-specs-grid h5 {
+  font-size: 12px;
+  color: #111111;
+  text-transform: uppercase;
+  margin: 0 0 14px 0;
+  letter-spacing: 0.5px;
+  font-weight: 800;
+}
+
+.ms-specs-grid ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ms-specs-grid li {
+  font-size: 14px;
+  color: #495057;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ms-bullet {
+  color: var(--ms-brand-accent);
+  font-size: 8px;
+}
+
+.ms-divider {
+  border: 0;
+  height: 1px;
+  background: var(--ms-border);
+  margin: auto 0 24px 0;
+}
+
+.ms-details-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.ms-meta-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.ms-stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--ms-text-muted);
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.ms-stat-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111111;
+}
+
+/* Primary Form Submit Link */
+.ms-btn {
+  font-family: var(--ms-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 4px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.ms-btn-primary {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.ms-btn-primary:hover {
+  background-color: var(--ms-brand-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(255, 46, 46, 0.2);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   RESPONSIVE LAYOUT RESPONSES
+   ───────────────────────────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .ms-workspace {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .ms-control-panel {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 10px;
+  }
+  .ms-selector-card {
+    flex-shrink: 0;
+    width: 270px;
+  }
+  .ms-selector-card:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .ms-section {
+    padding: 70px 16px;
+  }
+  .ms-display-panel {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .ms-showcase-visual {
+    height: 220px;
+  }
+  .ms-visual-overlay {
+    background: linear-gradient(to top, var(--ms-bg-surface) 15%, transparent 100%);
+  }
+  .ms-showcase-details {
+    padding: 24px;
+  }
+  .ms-details-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .ms-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

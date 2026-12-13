@@ -1,0 +1,265 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap");
+
+.creative-section {
+  --ink: #14202b;
+  --chalk: #e7eaed;
+  --steel: #5d6b78;
+  --stitch: #F54144;
+
+  padding: clamp(72px, 8vw, 120px) clamp(16px, 4vw, 40px);
+  background: var(--chalk);
+  color: var(--ink);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-stretch: 100%;
+}
+
+.creative-inner {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+}
+
+.creative-section,
+.creative-section * {
+  font-family: "Archivo", system-ui, sans-serif;
+}
+
+/* Header */
+.creative-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 36px;
+}
+
+.creative-section .creative-title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.3rem, 4.8vw, 4.2rem);
+  font-stretch: 88%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.creative-head-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 300px;
+}
+
+.creative-section .creative-head-side p {
+  margin: 0;
+  color: var(--steel);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.creative-all {
+  padding: 0 0 3px;
+  border: 0;
+  border-bottom: 2px solid var(--ink);
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: border-color 200ms ease;
+}
+
+.creative-all:hover {
+  border-color: var(--stitch);
+}
+
+/* Panels */
+.creative-panels {
+  display: flex;
+  gap: 8px;
+  height: min(680px, 78vh);
+  min-height: 520px;
+}
+
+.creative-panel {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: flex-grow 650ms cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.creative-panel.is-active {
+  flex-grow: 4.5;
+}
+
+.creative-panel:focus-visible {
+  outline: 3px solid var(--stitch);
+  outline-offset: -3px;
+}
+
+.creative-section .creative-panel-media {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  filter: brightness(0.5) saturate(0.6);
+  transform: scale(1.06);
+  transition: filter 650ms ease, transform 900ms ease;
+}
+
+.creative-section .creative-panel.is-active .creative-panel-media {
+  filter: brightness(0.92) saturate(1);
+  transform: scale(1);
+}
+
+.creative-panel-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(10, 18, 26, 0.88), transparent 58%);
+}
+
+/* The stitched seam: one detail, borrowed from the product itself */
+.creative-panel::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1.5px dashed var(--stitch);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 500ms ease 250ms;
+}
+
+.creative-panel.is-active::after {
+  opacity: 0.85;
+}
+
+/* Collapsed label */
+.creative-panel-rail {
+  position: absolute;
+  bottom: 24px;
+  left: 22px;
+  font-size: 1.5rem;
+  font-stretch: 80%;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+  transition: opacity 250ms ease;
+}
+
+.creative-panel.is-active .creative-panel-rail {
+  opacity: 0;
+}
+
+/* Expanded content */
+.creative-panel-detail {
+  position: absolute;
+  bottom: 36px;
+  left: 38px;
+  width: min(440px, 70vw);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 350ms ease, transform 450ms ease;
+}
+
+.creative-panel.is-active .creative-panel-detail {
+  opacity: 1;
+  transform: none;
+  transition-delay: 220ms;
+}
+
+.creative-section .creative-panel-title {
+  display: block;
+  margin: 0;
+  color: #fff;
+  font-weight: 800;
+  font-size: clamp(3.4rem, 6.4vw, 6rem);
+  font-stretch: 72%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 0.95;
+}
+
+.creative-section .creative-panel-copy {
+  display: block;
+  max-width: 34ch;
+  margin: 14px 0 22px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.creative-panel-cta {
+  display: inline-block;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--stitch);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Tablet / mobile: stacked, accordion by height */
+@media (max-width: 760px) {
+  .creative-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .creative-panels {
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+  }
+
+  .creative-panel {
+    flex: none;
+    height: 84px;
+    transition: height 600ms cubic-bezier(0.65, 0, 0.2, 1);
+  }
+
+  .creative-panel.is-active {
+    height: 440px;
+  }
+
+  .creative-panel-rail {
+    top: 50%;
+    bottom: auto;
+    left: 20px;
+    transform: translateY(-50%);
+    writing-mode: horizontal-tb;
+  }
+
+  .creative-panel-detail {
+    bottom: 26px;
+    left: 22px;
+    right: 22px;
+    width: auto;
+  }
+
+  .creative-section .creative-panel-title {
+    font-size: clamp(3rem, 15vw, 4.4rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creative-panel,
+  .creative-panel-media,
+  .creative-panel::after,
+  .creative-panel-detail,
+  .creative-panel-rail {
+    transition: none;
+  }
+}

@@ -1,0 +1,672 @@
+.blitz-contact-page {
+  min-height: 100vh;
+  padding: 20px 16px 48px;
+  background: #f7f7f7;
+  color: #111;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.blitz-contact-card {
+  display: grid;
+  grid-template-columns: minmax(330px, 0.72fr) minmax(0, 1fr);
+  width: min(100%, 1260px);
+  min-height: 620px;
+  margin: 0 auto 42px;
+  overflow: hidden;
+  border: 1px solid #e4e4e7;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(17, 17, 17, 0.07);
+}
+
+.blitz-contact-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 34px 36px 20px;
+  background: #111;
+  color: #fff;
+}
+
+.blitz-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 25px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  line-height: 1;
+}
+
+.blitz-contact-pill-dark {
+  border: 1px solid rgba(237, 17, 29, 0.65);
+  color: #ff2632;
+}
+
+.blitz-contact-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(237, 17, 29, 0.16);
+}
+
+.blitz-contact-title {
+  margin: 17px 0 20px;
+  color: #fff;
+  font-size: clamp(38px, 4vw, 48px);
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 0.99;
+}
+
+.blitz-contact-title span,
+.blitz-contact-form-title span {
+  display: block;
+  color: #ed111d;
+}
+
+.blitz-contact-intro {
+  max-width: 390px;
+  margin: 0 0 25px;
+  color: #e6e6e6;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.blitz-contact-details {
+  border-top: 1px solid #333;
+}
+
+.blitz-contact-detail {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  gap: 0;
+  padding: 13px 0 12px;
+  border-bottom: 1px solid #333;
+}
+
+.blitz-contact-index {
+  padding-top: 3px;
+  color: #ed111d;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.blitz-contact-detail-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #9c9c9c;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.blitz-contact-detail p,
+.blitz-contact-detail a {
+  margin: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.65;
+  text-decoration: none;
+}
+
+.blitz-contact-detail a:hover {
+  color: #ff2632;
+}
+
+.blitz-contact-sidebar-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid #333;
+  color: #777;
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+
+.blitz-contact-form-panel {
+  min-width: 0;
+  padding: 28px 32px 24px;
+}
+
+.blitz-contact-form-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.blitz-contact-pill-light {
+  border: 1px solid #f4a1a5;
+  color: #ed111d;
+}
+
+.blitz-contact-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #dedede;
+  border-radius: 999px;
+  color: #676767;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.blitz-contact-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #0a9e65;
+}
+
+.blitz-contact-form-title {
+  margin: 14px 0 8px;
+  color: #111;
+  font-size: clamp(27px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -1.5px;
+  line-height: 1.02;
+}
+
+.blitz-contact-description {
+  margin: 0 0 15px;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.blitz-contact-cart {
+  margin: 0 0 13px;
+  padding: 8px 10px;
+  border: 1px solid #e6e6e8;
+  border-radius: 5px;
+  background: #fcfcfc;
+}
+
+.blitz-contact-cart-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  color: #454545;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.blitz-contact-cart-heading span:last-child {
+  color: #ed111d;
+  font-size: 8px;
+}
+
+.blitz-contact-cart-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.blitz-contact-cart-item {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid #ededed;
+}
+
+.blitz-contact-cart-image {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border: 1px solid #e8e8e8;
+  border-radius: 3px;
+  background: #fff;
+  object-fit: contain;
+}
+
+.blitz-contact-cart-image-empty {
+  display: grid;
+  place-items: center;
+  color: #999;
+  font-size: 9px;
+}
+
+.blitz-contact-cart-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.blitz-contact-cart-copy strong {
+  overflow: hidden;
+  color: #222;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blitz-contact-cart-copy > span {
+  color: #ed111d;
+  font-size: 10px;
+}
+
+.blitz-contact-cart-copy small,
+.blitz-contact-cart-sku {
+  overflow: hidden;
+  color: #777;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blitz-contact-cart-sku {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding-top: 3px;
+}
+
+.blitz-contact-cart-remove {
+  flex: 0 0 auto;
+  padding: 4px 0 4px 6px;
+  border: 0;
+  background: transparent;
+  color: #c00;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.blitz-contact-cart-remove:hover {
+  color: #8f0000;
+  text-decoration: underline;
+}
+
+.blitz-contact-cart-remove:disabled {
+  cursor: wait;
+  opacity: 0.6;
+  text-decoration: none;
+}
+
+.blitz-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.blitz-contact-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.blitz-contact-field-full {
+  width: 100%;
+}
+
+.blitz-contact-field label:not(.blitz-contact-upload) {
+  color: #414141;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.blitz-contact-field label span {
+  color: #ed111d;
+}
+
+.blitz-contact-field input,
+.blitz-contact-field select,
+.blitz-contact-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #dedee1;
+  border-radius: 5px;
+  outline: none;
+  background: #f6f6f6;
+  color: #111;
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.blitz-contact-field input,
+.blitz-contact-field select {
+  height: 38px;
+  padding: 0 12px;
+}
+
+.blitz-contact-field textarea {
+  min-height: 72px;
+  padding: 10px 12px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.blitz-contact-field input::placeholder,
+.blitz-contact-field textarea::placeholder {
+  color: #969ba4;
+  opacity: 1;
+}
+
+.blitz-contact-field input:focus,
+.blitz-contact-field select:focus,
+.blitz-contact-field textarea:focus {
+  border-color: #ed111d;
+  box-shadow: 0 0 0 2px rgba(237, 17, 29, 0.1);
+}
+
+.blitz-contact-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.blitz-contact-upload {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 10px;
+  border: 1px dashed #c9c9ce;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.blitz-contact-upload:hover {
+  border-color: #ed111d;
+  background: #fffafa;
+}
+
+.blitz-contact-upload-icon {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border: 1px solid #f1a0a4;
+  color: #ed111d;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.blitz-contact-upload-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+
+.blitz-contact-upload-copy strong {
+  overflow: hidden;
+  color: #414141;
+  font-size: 10px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blitz-contact-upload-copy small {
+  overflow: hidden;
+  color: #929292;
+  font-size: 9px;
+  letter-spacing: 0.4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blitz-contact-upload-limit {
+  color: #888;
+  font-size: 8px;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.blitz-contact-upload-limit b {
+  color: #ed111d;
+}
+
+.blitz-contact-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.blitz-contact-upload:focus-within {
+  outline: 2px solid rgba(237, 17, 29, 0.35);
+  outline-offset: 2px;
+}
+
+.blitz-contact-file-error {
+  margin: -2px 0 0;
+  color: #c00;
+  font-size: 10px;
+}
+
+.blitz-contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.blitz-contact-send {
+  display: flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 3px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-align: left;
+  text-transform: uppercase;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.blitz-contact-send:hover {
+  transform: translateY(-1px);
+}
+
+.blitz-contact-send:disabled {
+  cursor: wait;
+  opacity: 0.65;
+  transform: none;
+}
+
+.blitz-contact-send span:last-child {
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.blitz-contact-send-email {
+  background: #ed111d;
+}
+
+.blitz-contact-send-email:hover {
+  background: #cf0d18;
+}
+
+.blitz-contact-send-whatsapp {
+  background: #111;
+}
+
+.blitz-contact-send-whatsapp:hover {
+  background: #303030;
+}
+
+.blitz-contact-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -3px 0 0;
+  color: #777;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.blitz-contact-note span {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: #ed111d;
+}
+
+.blitz-contact-submit-error,
+.blitz-contact-submit-success {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.blitz-contact-submit-error {
+  color: #b42318;
+}
+
+.blitz-contact-submit-success {
+  color: #067647;
+}
+
+.blitz-contact-follow-up {
+  width: fit-content;
+  color: #111;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.swal2-container .blitz-contact-swal-actions {
+  display: flex !important;
+  min-height: 42px;
+  gap: 8px;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.swal2-container .blitz-contact-swal-confirm,
+.swal2-container .blitz-contact-swal-cancel {
+  display: inline-flex !important;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  color: #fff !important;
+  cursor: pointer !important;
+  font: inherit !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.swal2-container .blitz-contact-swal-confirm {
+  background: #ed111d !important;
+}
+
+.swal2-container .blitz-contact-swal-confirm:hover {
+  background: #cf0d18 !important;
+}
+
+.swal2-container .blitz-contact-swal-cancel {
+  background: #111 !important;
+}
+
+.swal2-container .blitz-contact-swal-cancel:hover {
+  background: #303030 !important;
+}
+
+@media (max-width: 900px) {
+  .blitz-contact-card {
+    grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1fr);
+  }
+
+  .blitz-contact-sidebar {
+    padding: 34px 28px 22px;
+  }
+
+  .blitz-contact-form-panel {
+    padding: 30px 26px;
+  }
+}
+
+@media (max-width: 680px) {
+  .blitz-contact-page {
+    padding: 18px 12px 40px;
+  }
+
+  .blitz-contact-card {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 38px;
+  }
+
+  .blitz-contact-sidebar {
+    min-height: 0;
+    gap: 30px;
+    padding: 30px 24px 20px;
+  }
+
+  .blitz-contact-title {
+    font-size: 42px;
+  }
+
+  .blitz-contact-sidebar-footer {
+    margin-top: 4px;
+  }
+
+  .blitz-contact-form-panel {
+    padding: 28px 22px 26px;
+  }
+
+  .blitz-contact-form-title {
+    font-size: 31px;
+  }
+}
+
+@media (max-width: 420px) {
+  .blitz-contact-field-grid,
+  .blitz-contact-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blitz-contact-status {
+    padding: 7px 8px;
+    font-size: 8px;
+  }
+
+  .blitz-contact-form-panel {
+    padding-right: 17px;
+    padding-left: 17px;
+  }
+}

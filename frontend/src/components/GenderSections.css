@@ -1,0 +1,88 @@
+.showcase {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.8s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.default-bg {
+  background-image: url('/assets/img/rst.webp');
+}
+
+.men-bg {
+  background-image: url('/assets/img/nc4.jpg');
+}
+
+.women-bg {
+  background-image: url('/assets/img/nc3.jpg');
+}
+
+.overlay {
+  z-index: 2;
+  display: flex;
+  gap: 7rem;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.option {
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  padding: 1rem 2rem;
+  transition: all 0.3s ease;
+}
+
+.label {
+  font-size: 4rem !important; /* increased from 5rem */
+  font-weight: 900 !important;
+  color: white !important;
+  text-transform: uppercase !important;
+  letter-spacing: 8px !important; /* more spacing between letters */
+  margin-bottom: 1.5rem !important;
+  transition: transform 0.3s ease !important;
+}
+
+
+.option:hover .label {
+  transform: scale(1.05);
+}
+
+.underline {
+  width: 60px;
+  height: 4px;
+  background-color: white;
+  margin: 0 auto;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.option:hover .underline {
+  width: 100px;
+}
+
+/* Mobile styles */
+@media screen and (max-width: 768px) {
+  .overlay {
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .label {
+    font-size: 3rem;
+    letter-spacing: 3px;
+  }
+
+  .underline {
+    width: 40px;
+  }
+
+  .option:hover .underline {
+    width: 70px;
+  }
+}

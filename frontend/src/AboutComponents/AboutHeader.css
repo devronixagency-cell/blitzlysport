@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Inter:wght@300;400;800&display=swap");
+
+:root {
+  --ps-primary: red;
+  --ps-black: #050505;
+  --ps-white: #ffffff;
+  --ps-gray: #e0e0e0;
+}
+
+.ps-modern-section {
+  background-color: var(--ps-black);
+  padding: 120px 0;
+  position: relative;
+  overflow: hidden;
+  color: var(--ps-white);
+  font-family: "Inter", sans-serif;
+}
+
+/* Background Large Text Decor */
+.ps-bg-accent {
+  position: absolute;
+  top: 50%;
+  left: -5%;
+  transform: translateY(-50%);
+  font-family: "Syncopate", sans-serif;
+  font-size: 20vw;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.02);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ps-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 5;
+}
+
+.ps-layout-wrapper {
+  display: flex;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Stats Styling - Floating Style */
+.ps-stats-side {
+  flex: 1;
+}
+
+.ps-stats-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.ps-stat-card {
+  background: linear-gradient(145deg, #111, #080808);
+  padding: 40px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.ps-stat-card:nth-child(even) {
+  transform: translateY(30px);
+}
+
+.ps-stat-card:hover {
+  border-color: var(--ps-primary);
+  transform: scale(1.05) translateY(0);
+}
+
+.ps-stat-num {
+  font-size: clamp(1.2rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: white !important;
+  margin-bottom: 5px;
+  letter-spacing: -0.04em;
+}
+
+.ps-stat-txt {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--ps-gray);
+  font-weight: 600;
+}
+
+/* Text Content Side */
+.ps-info-side {
+  flex: 1.2;
+}
+
+.ps-header-box {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.ps-line-decorator {
+  width: 40px;
+  height: 2px;
+  background: var(--ps-primary);
+}
+
+.ps-sub {
+  font-weight: 700;
+  letter-spacing: 5px;
+  font-size: 13px;
+  color: var(--ps-primary);
+}
+
+.ps-main-title {
+  font-family: "Syncopate", sans-serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 30px;
+  color: white !important;
+}
+
+.ps-outline-text {
+  color: white;
+}
+
+.ps-lead-para {
+  font-size: 18px;
+  color: var(--ps-gray);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  border-left: 3px solid #222;
+  padding-left: 20px;
+}
+
+.ps-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.ps-detail-item strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--ps-primary);
+}
+
+.ps-detail-item p {
+  font-size: 14px;
+  color: #888;
+}
+
+/* Button Styling */
+.ps-explore-btn {
+  background: var(--ps-white);
+  color: var(--ps-black);
+  border: none;
+  padding: 18px 35px;
+  font-weight: 800;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.ps-explore-btn:hover {
+  background: var(--ps-primary);
+  color: white;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ps-layout-wrapper {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  .ps-line-decorator {
+    display: none;
+  }
+  .ps-header-box {
+    justify-content: center;
+  }
+  .ps-lead-para {
+    border-left: none;
+    padding-left: 0;
+  }
+  .ps-explore-btn {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .ps-modern-section {
+    padding: 72px 0;
+  }
+
+  .ps-container {
+    padding: 0 20px;
+  }
+
+  .ps-layout-wrapper {
+    gap: 48px;
+  }
+
+  .ps-stats-card-grid {
+    gap: 10px;
+  }
+
+  .ps-stat-card,
+  .ps-stat-card:nth-child(even) {
+    padding: 22px 14px;
+    transform: none;
+  }
+
+  .ps-stat-num {
+    font-size: clamp(1.15rem, 6vw, 2rem);
+  }
+
+  .ps-stat-txt {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .ps-main-title {
+    font-size: clamp(1.7rem, 8vw, 2.5rem);
+  }
+
+  .ps-lead-para {
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  .ps-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+
+  .ps-detail-item p {
+    margin: 0;
+  }
+
+  .ps-explore-btn {
+    padding: 15px 20px;
+  }
+}

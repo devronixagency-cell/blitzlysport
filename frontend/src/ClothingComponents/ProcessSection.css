@@ -1,0 +1,198 @@
+:root {
+  --primary-accent: #ff0000;
+  --text-black: #000000;
+  --text-gray: #666666;
+  --bg-white: #ffffff;
+  --bg-light: #f8f9fa;
+  --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.process-section {
+  padding: 100px 20px;
+  background-color: var(--bg-white);
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header-area {
+  text-align: center;
+  margin-bottom: 80px;
+  position: relative;
+}
+
+.sub-title {
+  color: red !important;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  display: inline-block;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, var(--bg-light), var(--bg-white));
+  border-radius: 20px;
+  border: 1px solid #000;
+}
+
+.main-title {
+  color: var(--text-black);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  margin: 20px 0 10px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.main-title span {
+  color: black !important;
+}
+
+/* Grid Layout */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  position: relative;
+}
+
+/* Connecting Line */
+
+/* Card Styling */
+.process-card {
+  position: relative;
+  background: #fff;
+
+  /* Border without bottom */
+  border: 2px solid black;
+
+  border-radius: 16px;
+  padding: 40px 30px;
+  overflow: hidden;
+  transition: var(--transition);
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+  z-index: 2;
+}
+
+/* Inner Content */
+.card-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+/* Step Number */
+.step-number {
+  font-size: 3rem;
+  font-weight: 300;
+  color: black;
+  position: absolute;
+  top: -10px;
+  right: 20px;
+  transition: var(--transition);
+}
+
+/* Icon Box */
+.icon-box {
+  color: #000;
+  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border-radius: 50%;
+  border: 1px solid #000;
+  transition: var(--transition);
+}
+
+/* Content */
+.content-box h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #000;
+  letter-spacing: -0.01em;
+  transition: var(--transition);
+}
+
+.content-box p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #666;
+  margin: 0;
+  transition: var(--transition);
+}
+
+/* Hover Effects */
+.process-card:hover {
+  background: #000;
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* Text White on Hover */
+.process-card:hover .content-box h3,
+.process-card:hover .content-box p,
+.process-card:hover .step-number {
+  color: #fff;
+}
+
+/* Icon White on Hover */
+.process-card:hover .icon-box {
+  color: #fff;
+  border-color: #fff;
+  background: transparent;
+  transform: scale(1.08);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .process-section {
+    padding: 60px 20px;
+  }
+
+  .header-area {
+    margin-bottom: 60px;
+  }
+
+  .main-title {
+    font-size: clamp(1.5rem, 8vw, 2.5rem);
+  }
+
+  .process-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .process-grid::before {
+    display: none;
+  }
+
+  .process-card {
+    padding: 30px 20px;
+  }
+
+  .icon-box {
+    width: 60px;
+    height: 60px;
+  }
+
+  .step-number {
+    font-size: 2.5rem;
+    top: -5px;
+    right: 15px;
+  }
+}

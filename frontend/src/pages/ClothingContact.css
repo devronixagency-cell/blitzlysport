@@ -1,0 +1,735 @@
+.clothing-contact-page {
+  min-height: 100vh;
+  padding: 38px 24px 0;
+  background: #f5f5f5;
+  color: #111;
+  font-family: Inter, Arial, sans-serif;
+}
+
+.clothing-contact-hero,
+.clothing-contact-content {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+}
+
+.clothing-contact-hero {
+  position: relative;
+  display: flex;
+  min-height: 315px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  padding: 46px clamp(28px, 6vw, 78px);
+  border-radius: 15px 15px 0 0;
+  background: #101010;
+  color: #fff;
+}
+
+.clothing-contact-hero::after {
+  position: absolute;
+  top: -190px;
+  right: -60px;
+  width: 460px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  box-shadow: 0 0 0 44px rgba(255, 255, 255, 0.025),
+    0 0 0 88px rgba(255, 255, 255, 0.02);
+  content: "";
+  pointer-events: none;
+}
+
+.clothing-contact-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 650px;
+}
+
+.clothing-contact-eyebrow,
+.clothing-contact-section-label {
+  margin: 0;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.clothing-contact-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #bcbcbc;
+}
+
+.clothing-contact-eyebrow span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.clothing-contact-hero h1 {
+  margin: 22px 0 14px;
+  color: #fff;
+  font-size: clamp(2.65rem, 5.2vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.99;
+  -webkit-text-fill-color: #fff;
+}
+
+.clothing-contact-hero h1 span {
+  color: #a7a7a7;
+  -webkit-text-fill-color: #a7a7a7;
+}
+
+.clothing-contact-hero-copy > p {
+  max-width: 540px;
+  margin: 0;
+  color: #b7b7b7;
+  font-size: 0.93rem;
+  line-height: 1.7;
+}
+
+.clothing-contact-hero-mark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.16);
+}
+
+.clothing-contact-hero-mark > span {
+  font-size: clamp(5.5rem, 12vw, 10rem);
+  font-weight: 800;
+  letter-spacing: -0.12em;
+  line-height: 0.8;
+}
+
+.clothing-contact-hero-mark small {
+  color: #777;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.clothing-contact-content {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.72fr) minmax(0, 1.35fr);
+  margin-bottom: 48px;
+  overflow: hidden;
+  border: 1px solid #e6e6e6;
+  border-top: 0;
+  border-radius: 0 0 15px 15px;
+  background: #fff;
+  box-shadow: 0 22px 65px rgba(0, 0, 0, 0.07);
+}
+
+.clothing-contact-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 42px clamp(24px, 4vw, 48px) 28px;
+  background: #171717;
+  color: #fff;
+}
+
+.clothing-contact-section-label {
+  color: #858585;
+}
+
+.clothing-contact-info h2 {
+  margin: 18px 0 12px;
+  color: #fff;
+  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.clothing-contact-info-copy {
+  max-width: 360px;
+  margin: 0;
+  color: #aaa;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.clothing-contact-details {
+  display: grid;
+  gap: 0;
+  margin-top: 35px;
+  border-top: 1px solid #343434;
+}
+
+.clothing-contact-details > a,
+.clothing-contact-details > div {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 0;
+  border-bottom: 1px solid #343434;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.55;
+  text-decoration: none;
+}
+
+.clothing-contact-details > div {
+  grid-template-columns: 35px minmax(0, 1fr);
+}
+
+.clothing-contact-details > a:hover {
+  color: #cfcfcf;
+}
+
+.clothing-contact-details > a > span:first-child,
+.clothing-contact-details > div > span:first-child {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #414141;
+  border-radius: 9px;
+  color: #e5e5e5;
+}
+
+.clothing-contact-details small {
+  display: block;
+  margin-bottom: 4px;
+  color: #777;
+  font-size: 0.59rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.clothing-contact-details > a > svg:last-child {
+  color: #777;
+}
+
+.clothing-contact-info-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+  color: #999;
+  font-size: 0.72rem;
+}
+
+.clothing-contact-form-panel {
+  min-width: 0;
+  padding: 40px clamp(24px, 4vw, 52px) 36px;
+}
+
+.clothing-contact-form-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.clothing-contact-form-heading .clothing-contact-section-label {
+  color: #777;
+}
+
+.clothing-contact-form-heading h2 {
+  margin: 11px 0 0;
+  color: #111;
+  font-size: clamp(1.7rem, 2.8vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.clothing-contact-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 3px;
+  color: #111;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.clothing-contact-step i {
+  width: 28px;
+  height: 1px;
+  background: #cfcfcf;
+}
+
+.clothing-contact-form-intro {
+  max-width: 580px;
+  margin: 12px 0 22px;
+  color: #777;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.clothing-contact-products {
+  margin-bottom: 19px;
+  padding: 13px 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.clothing-contact-products-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  color: #333;
+  font-size: 0.75rem;
+}
+
+.clothing-contact-products-heading > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+}
+
+.clothing-contact-products-heading strong {
+  color: #777;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.clothing-contact-product-list {
+  display: grid;
+}
+
+.clothing-contact-product {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 0;
+  border-top: 1px solid #e8e8e8;
+}
+
+.clothing-contact-product img,
+.clothing-contact-product-placeholder {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid #e5e5e5;
+  border-radius: 7px;
+  background: #fff;
+  color: #888;
+  object-fit: contain;
+}
+
+.clothing-contact-product-copy {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.clothing-contact-product-copy strong {
+  overflow: hidden;
+  color: #222;
+  font-size: 0.78rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clothing-contact-product-copy small {
+  overflow: hidden;
+  color: #777;
+  font-size: 0.68rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clothing-contact-product > button {
+  padding: 6px 0 6px 7px;
+  border: 0;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.67rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.clothing-contact-product > button:hover {
+  color: #111;
+  text-decoration: underline;
+}
+
+.clothing-contact-product > button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+.clothing-contact-form {
+  display: grid;
+  gap: 14px;
+}
+
+.clothing-contact-field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.clothing-contact-field-full {
+  width: 100%;
+}
+
+.clothing-contact-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.clothing-contact-field label {
+  color: #393939;
+  font-size: 0.69rem;
+  font-weight: 650;
+}
+
+.clothing-contact-field label b {
+  color: #111;
+}
+
+.clothing-contact-field input,
+.clothing-contact-field select,
+.clothing-contact-field textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #111;
+  font: inherit;
+  font-size: 0.79rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.clothing-contact-field input,
+.clothing-contact-field select {
+  height: 42px;
+  padding: 0 12px;
+}
+
+.clothing-contact-field textarea {
+  min-height: 88px;
+  padding: 11px 12px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.clothing-contact-field input::placeholder,
+.clothing-contact-field textarea::placeholder {
+  color: #999;
+}
+
+.clothing-contact-field input:focus,
+.clothing-contact-field select:focus,
+.clothing-contact-field textarea:focus {
+  border-color: #111;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.07);
+}
+
+.clothing-contact-upload {
+  display: flex;
+  min-height: 55px;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 12px;
+  border: 1px dashed #c9c9c9;
+  border-radius: 8px;
+  color: #555;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.clothing-contact-upload:hover {
+  border-color: #555;
+  background: #fafafa;
+}
+
+.clothing-contact-upload > span {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 3px;
+}
+
+.clothing-contact-upload strong,
+.clothing-contact-upload small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.clothing-contact-upload strong {
+  color: #333;
+  font-size: 0.73rem;
+  font-weight: 600;
+}
+
+.clothing-contact-upload small {
+  color: #888;
+  font-size: 0.66rem;
+}
+
+.clothing-contact-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.clothing-contact-upload:focus-within {
+  outline: 2px solid #999;
+  outline-offset: 2px;
+}
+
+.clothing-contact-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 2px;
+}
+
+.clothing-contact-actions button {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 13px;
+  border: 1px solid #111;
+  border-radius: 7px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.71rem;
+  font-weight: 700;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.clothing-contact-actions button:first-child {
+  background: #fff;
+  color: #111;
+}
+
+.clothing-contact-actions button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #333;
+  color: #fff;
+}
+
+.clothing-contact-actions button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.clothing-contact-actions button:focus-visible,
+.clothing-contact-product button:focus-visible {
+  outline: 3px solid #888;
+  outline-offset: 2px;
+}
+
+.clothing-contact-error,
+.clothing-contact-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.clothing-contact-error,
+.clothing-contact-success {
+  color: #333;
+}
+
+.clothing-contact-follow-up {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: #111;
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.clothing-contact-privacy {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: -2px 0 0;
+  color: #777;
+  font-size: 0.68rem;
+  line-height: 1.5;
+}
+
+.clothing-contact-map {
+  width: min(100%, 1240px);
+  margin: -20px auto 48px;
+  overflow: hidden;
+  border: 1px solid #e4e4e4;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.06);
+}
+
+.clothing-contact-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 23px 28px;
+}
+
+.clothing-contact-map-heading .clothing-contact-section-label {
+  color: #777;
+}
+
+.clothing-contact-map-heading h2 {
+  margin: 8px 0 0;
+  color: #111;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+}
+
+.clothing-contact-map-heading a {
+  display: inline-flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  color: #222;
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.clothing-contact-map-heading a:hover {
+  border-color: #111;
+  background: #111;
+  color: #fff;
+}
+
+.clothing-contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 320px;
+  border: 0;
+  filter: grayscale(1);
+}
+
+@media (max-width: 900px) {
+  .clothing-contact-page {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .clothing-contact-content {
+    grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
+  }
+
+  .clothing-contact-info {
+    padding-right: 25px;
+    padding-left: 25px;
+  }
+}
+
+@media (max-width: 680px) {
+  .clothing-contact-page {
+    padding: 22px 12px 0;
+  }
+
+  .clothing-contact-hero {
+    min-height: 285px;
+    padding: 34px 25px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .clothing-contact-hero-mark {
+    display: none;
+  }
+
+  .clothing-contact-content {
+    grid-template-columns: 1fr;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .clothing-contact-info {
+    padding: 30px 25px 24px;
+  }
+
+  .clothing-contact-details {
+    margin-top: 24px;
+  }
+
+  .clothing-contact-info-footer {
+    margin-top: 20px;
+  }
+
+  .clothing-contact-form-panel {
+    padding: 30px 22px;
+  }
+
+  .clothing-contact-map-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .clothing-contact-map iframe {
+    height: 260px;
+  }
+}
+
+@media (max-width: 420px) {
+  .clothing-contact-field-row,
+  .clothing-contact-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .clothing-contact-form-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clothing-contact-page *,
+  .clothing-contact-page *::before,
+  .clothing-contact-page *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
