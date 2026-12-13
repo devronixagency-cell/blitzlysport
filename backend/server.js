@@ -1,9 +1,10 @@
 const express = require("express");
 const cors = require("cors");
+const fs = require("fs");
 const path = require("path");
 const mongoose = require("mongoose");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 const connectDB = require("./config/db");
-require("dotenv").config();
 const helmet = require("helmet");
 const mongoKeyGuard = require("./middleware/mongoKeyGuard");
 const {
@@ -120,23 +121,38 @@ if (process.env.NODE_ENV === "development") {
 
 app.use("/api/paypal", paypalRoutes);
 
-// Static Uploads — moto-sections MUST be registered before general /uploads
-const BasePATH = (process.env.BASE_UPLOAD_PATH || "").trim() || path.join(__dirname);
-const motoSectionsUploadDir = path.join(BasePATH, "uploads", "moto-sections");
-if (!require("fs").existsSync(motoSectionsUploadDir)) {
-  require("fs").mkdirSync(motoSectionsUploadDir, { recursive: true });
+// Static Uploads — moto-sections MUST be registered before general /uploads.
+// A Windows path such as D:/xampp/htdocs crashes or misses the folder on Hostinger.
+const configuredUploadRoot = (process.env.BASE_UPLOAD_PATH || "").trim();
+const uploadRootIsWindows = /^[a-zA-Z]:[\\/]/.test(configuredUploadRoot);
+const BasePATH =
+  configuredUploadRoot && !uploadRootIsWindows
+    ? configuredUploadRoot
+    : __dirname;
+if (uploadRootIsWindows) {
+  console.warn(
+    "BASE_UPLOAD_PATH is a Windows path and was ignored. Uploads will use the app directory. Remove BASE_UPLOAD_PATH on Hostinger, or set a Linux path inside this app.",
+  );
 }
+const ensureUploadDir = (segment) => {
+  const dir = path.join(BasePATH, "uploads", segment);
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+  } catch (error) {
+    console.error(
+      `Could not create upload directory ${dir}:`,
+      error?.message || error,
+    );
+  }
+  return dir;
+};
+const motoSectionsUploadDir = ensureUploadDir("moto-sections");
 app.use("/uploads/moto-sections", express.static(motoSectionsUploadDir));
-const clothingSectionsUploadDir = path.join(BasePATH, "uploads", "clothing-sections");
-if (!require("fs").existsSync(clothingSectionsUploadDir)) {
-  require("fs").mkdirSync(clothingSectionsUploadDir, { recursive: true });
-}
+const clothingSectionsUploadDir = ensureUploadDir("clothing-sections");
 app.use("/uploads/clothing-sections", express.static(clothingSectionsUploadDir));
-const clothingPagesUploadDir = path.join(BasePATH, "uploads", "clothing-pages");
-if (!require("fs").existsSync(clothingPagesUploadDir)) {
-  require("fs").mkdirSync(clothingPagesUploadDir, { recursive: true });
-}
+const clothingPagesUploadDir = ensureUploadDir("clothing-pages");
 app.use("/uploads/clothing-pages", express.static(clothingPagesUploadDir));
+ensureUploadDir("users");
 app.use("/uploads", express.static(path.join(BasePATH, "uploads")));
 app.use("/uploads/users", express.static(path.join(BasePATH, "uploads/users")));
 
@@ -173,6 +189,14 @@ app.use(
     isRedisReady: () => Boolean(redisClient?.isReady),
   }),
 );
+
+app.get("/", (req, res) => {
+  res.json({
+    message: "Blitzly Sports API is running",
+    health: "/api/health",
+    timestamp: new Date().toISOString(),
+  });
+});
 
 // Backward-compatible health endpoint
 app.get("/api/", (req, res) => {
@@ -211,18 +235,68 @@ app.use((err, req, res, next) => {
 });
 
 // Server Start
+// Hostinger injects PORT. Do not set PORT=5001 in the hosting panel — that
+// overrides the assigned port and LiteSpeed returns 503.
 const PORT = process.env.PORT || 5001;
-const startServer = async () => {
-  await connectRateLimitStore();
-  await connectDB();
+let dbRetryTimer = null;
 
-  const server = app.listen(PORT);
+const connectDependencies = async () => {
+  try {
+    await connectRateLimitStore();
+  } catch (error) {
+    console.error(
+      "Rate-limit store unavailable:",
+      error?.message || error?.name || "Error",
+    );
+  }
+
+  try {
+    await connectDB();
+    if (dbRetryTimer) {
+      clearInterval(dbRetryTimer);
+      dbRetryTimer = null;
+    }
+    console.log("MongoDB is ready.");
+  } catch (error) {
+    console.error(
+      "MongoDB connection failed. The API will stay online and retry. Allow this server IP in Atlas Network Access, and confirm MONGODB_URI.",
+      error?.message || error?.name || "Error",
+    );
+    if (!dbRetryTimer) {
+      dbRetryTimer = setInterval(() => {
+        connectDependencies().catch((retryError) => {
+          console.error(
+            "Dependency retry failed:",
+            retryError?.message || retryError?.name || "Error",
+          );
+        });
+      }, 15_000);
+      dbRetryTimer.unref?.();
+    }
+  }
+};
+
+const startServer = async () => {
+  if (String(PORT) === "5001" && process.env.NODE_ENV === "production") {
+    console.warn(
+      "PORT is 5001 in production. On Hostinger, delete the PORT variable so the platform can assign the port. A fixed port causes 503 Service Unavailable.",
+    );
+  }
+
+  const server = app.listen(PORT, "0.0.0.0");
   await new Promise((resolve, reject) => {
     server.once("listening", resolve);
     server.once("error", reject);
   });
   console.log(`Server running on port ${PORT}`);
   console.log(`PayPal Mode: ${process.env.PAYPAL_MODE || "sandbox"}`);
+
+  connectDependencies().catch((error) => {
+    console.error(
+      "Dependency startup failed:",
+      error?.message || error?.name || "Error",
+    );
+  });
 
   let shuttingDown = false;
   const shutdown = (signal) => {
@@ -237,6 +311,10 @@ const startServer = async () => {
     forceExitTimer.unref();
 
     server.close(async (serverError) => {
+      if (dbRetryTimer) {
+        clearInterval(dbRetryTimer);
+        dbRetryTimer = null;
+      }
       const closeResults = await Promise.allSettled([
         closeRateLimitStore(),
         mongoose.disconnect(),
