@@ -8,7 +8,7 @@ import "./ContactUs.css";
 import "sweetalert2/dist/sweetalert2.min.css";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5001";
-const CONTACT_EMAIL = "info@blitzlysports.com";
+const CONTACT_EMAIL = "info@blitzlysport.com";
 const MAX_UPLOAD_SIZE = 10 * 1024 * 1024;
 const swalActionStyles = {
   buttonsStyling: false,

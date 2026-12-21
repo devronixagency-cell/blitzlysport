@@ -256,7 +256,7 @@ const ClothingContact = () => {
               <span><Paperclip size={17} aria-hidden="true" /></span>
               <span>
                 <small>EMAIL</small>
-                info@blitzlysports.com
+                info@blitzlysport.com
               </span>
               <ArrowRight size={16} aria-hidden="true" />
             </a>

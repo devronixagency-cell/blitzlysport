@@ -10,7 +10,7 @@ const ClothingFooter = () => {
         <div className="footer-top">
           <div className="footer-brand">
             <img
-              src="/assets/img/logos.png"
+              src="/assets/img/logo/logo.png"
               alt="BLITZLY SPORTS"
               className="footer-logo"
             />
@@ -87,7 +87,7 @@ const ClothingFooter = () => {
             <h4>Connect With Us</h4>
             <div className="contact-info">
               <p>
-                <span>Email</span> info@blitzlysports.com
+                <span>Email</span> info@blitzlysport.com
               </p>
               <p>
                 <span>Phone</span> 0092 302 072 2000

@@ -10,8 +10,8 @@ const Footer = () => {
         <div className="main-footer-top">
           <div className="main-footer-brand">
             <img
-              src="/assets/img/logos.png"
-              alt="Logo"
+              src="/assets/img/logo/logo.png"
+              alt="Logo" style={{width:100, height:100}}
               className="main-footer-logo"
             />
             <p className="main-footer-tagline" style={{ color: "white" }}>
@@ -71,7 +71,7 @@ const Footer = () => {
           <div className="main-footer-section">
             <h4 style={{ color: "white" }}>Connect With Us</h4>
             <div className="main-contact-info">
-              <p style={{ color: "white" }}>📧 info@blitzlysports.com</p>
+              <p style={{ color: "white" }}>📧 info@blitzlysport.com</p>
               <p style={{ color: "white" }}>📞 0092 302 072 2000</p>
               <p style={{ color: "white" }}>
                 📍 Eiman Abad Road Habib Pura Sialkot
