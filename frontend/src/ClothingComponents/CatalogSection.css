@@ -1,0 +1,310 @@
+/* ==========================================================
+   Catalog section — black, white and red (#F90F24)
+   Concept: each catalog is a bound book. The red spine is the
+   one loud element; everything else stays quiet.
+   ========================================================== */
+
+.catalog {
+  --catalog-red: #f90f24;
+  --catalog-black: #000;
+  --catalog-white: #fff;
+  --catalog-muted: rgba(255, 255, 255, 0.7);
+  --catalog-font: inherit; /* set to your site font, e.g. "Archivo", sans-serif */
+
+  position: relative;
+  padding: clamp(4rem, 8vw, 8rem) 1.5rem;
+  background: var(--catalog-white);
+  color: var(--catalog-black);
+  font-family: var(--catalog-font);
+}
+
+.catalog *,
+.catalog *::before,
+.catalog *::after {
+  box-sizing: border-box;
+}
+
+.catalog__inner {
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+
+.catalog__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  padding-top: 1.75rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  border-top: 2px solid var(--catalog-black);
+  position: relative;
+}
+
+/* short red block sitting on the black rule */
+.catalog__header::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 88px;
+  height: 6px;
+  background: var(--catalog-red);
+}
+
+.catalog__title {
+  max-width: 14ch;
+  margin: 0;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.catalog__intro {
+  max-width: 44ch;
+  margin: 0;
+  padding-bottom: 0.35rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+/* ---------- Grid ---------- */
+
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+/* ---------- Card ---------- */
+
+.catalog-card {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  overflow: hidden;
+  border: 2px solid var(--catalog-black);
+  background: var(--catalog-black);
+  color: var(--catalog-white);
+}
+
+/* The spine */
+.catalog-card__spine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem 0;
+  background: var(--catalog-red);
+  color: var(--catalog-black);
+}
+
+.catalog-card__spine span {
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.catalog-card__body {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+/* ---------- Image ---------- */
+
+.catalog-card__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #222;
+}
+
+.catalog-card__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Black-and-white until the card is hovered or focused (pointer devices only) */
+
+
+  .catalog-card:hover .catalog-card__image,
+  .catalog-card:focus-within .catalog-card__image {
+    filter: grayscale(0) contrast(1);
+    transform: scale(1.03);
+  }
+
+
+.catalog-card__badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--catalog-white);
+  color: var(--catalog-black);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Info ---------- */
+
+.catalog-card__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.catalog-card__name {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.catalog-card__text {
+  max-width: 38ch;
+  margin: 0.7rem 0 0;
+  color: var(--catalog-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.catalog-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.75rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.catalog-btn {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid transparent;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 180ms ease, color 180ms ease,
+    border-color 180ms ease;
+}
+
+.catalog-btn svg {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+/* Black text on red keeps contrast above 5:1 */
+.catalog-btn--primary {
+  background: var(--catalog-red);
+  border-color: var(--catalog-red);
+  color: var(--catalog-black);
+}
+
+.catalog-btn--primary:hover {
+  background: var(--catalog-white);
+  border-color: var(--catalog-white);
+}
+
+.catalog-btn--primary:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.catalog-btn--ghost {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: var(--catalog-white);
+}
+
+.catalog-btn--ghost:hover {
+  background: var(--catalog-white);
+  border-color: var(--catalog-white);
+  color: var(--catalog-black);
+}
+
+.catalog-btn--ghost:hover svg {
+  transform: translateY(2px);
+}
+
+.catalog-btn:focus-visible {
+  outline: 3px solid var(--catalog-white);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--catalog-red);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .catalog__header {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog__title {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 760px) {
+  .catalog {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .catalog__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .catalog-card {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+
+  .catalog-card__spine span {
+    font-size: 0.8rem;
+  }
+
+  .catalog-card__actions {
+    flex-direction: column;
+  }
+
+  .catalog-btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .catalog-card__image,
+  .catalog-btn,
+  .catalog-btn svg {
+    transition: none;
+  }
+
+  .catalog-card:hover .catalog-card__image,
+  .catalog-card:focus-within .catalog-card__image {
+    transform: none;
+  }
+}

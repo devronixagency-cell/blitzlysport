@@ -18,6 +18,7 @@ import QualitySection from "../ClothingComponents/QualitySection";
 import Cta from "../ClothingComponents/Cta";
 import AccordionGallery from "../ClothingComponents/AccordionGallery";
 import BusinessInfo from "../ClothingComponents/BusinessInfo";
+import CatalogSection from "../ClothingComponents/CatalogSection";
 import { ClothingSectionsProvider } from "../context/ClothingSectionsContext";
 // import NextLevelFashion from "../ClothingComponents/Nextlevelfashion";
 export default function Clothing() {
@@ -52,6 +53,7 @@ export default function Clothing() {
             <ProductScroll />
             <AccordionGallery />
             <ProductSection />
+            <CatalogSection />
             {/* <NextLevelFashion /> */}
             <Custom />
             {/* <ProductCard /> */}
